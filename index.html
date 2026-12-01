@@ -733,6 +733,60 @@
       transform: scale(0.985);
     }
 
+    @keyframes countryLightJumpUp {
+      0% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+        border-color: var(--border-white);
+      }
+      25% {
+        transform: translateY(-10px) scale(1.015);
+        box-shadow: 0 14px 34px rgba(34, 197, 94, 0.55), 0 0 28px rgba(56, 189, 248, 0.45);
+        border-color: #22c55e;
+      }
+      60% {
+        transform: translateY(-4px) scale(1.005);
+        box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35), 0 0 18px rgba(34, 197, 94, 0.3);
+        border-color: #86efac;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+        border-color: var(--border-white);
+      }
+    }
+
+    @keyframes countryLightJumpDown {
+      0% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+        border-color: var(--border-white);
+      }
+      25% {
+        transform: translateY(-10px) scale(1.015);
+        box-shadow: 0 14px 34px rgba(239, 68, 68, 0.55), 0 0 28px rgba(244, 114, 182, 0.45);
+        border-color: #ef4444;
+      }
+      60% {
+        transform: translateY(-4px) scale(1.005);
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35), 0 0 18px rgba(239, 68, 68, 0.3);
+        border-color: #fca5a5;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+        border-color: var(--border-white);
+      }
+    }
+
+    .country-jump-up {
+      animation: countryLightJumpUp 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .country-jump-down {
+      animation: countryLightJumpDown 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .country-header {
       display: flex;
       justify-content: space-between;
@@ -1042,6 +1096,7 @@
     function updateBogotaClock() {
       const now = new Date();
 
+      // Hora exacta en Bogotá (12h o 24h con segundos)
       const timeFormatter = new Intl.DateTimeFormat('es-CO', {
         timeZone: 'America/Bogota',
         hour: '2-digit',
@@ -1050,6 +1105,7 @@
         hour12: true
       });
 
+      // Partes de la fecha en Bogotá: Día de semana, Día, Mes, Año
       const datePartsFormatter = new Intl.DateTimeFormat('es-CO', {
         timeZone: 'America/Bogota',
         weekday: 'long',
@@ -1109,6 +1165,7 @@
       { id: 'COP', code: 'COP', country: 'COLOMBIA', rate: 1.00, prevRate: 0.97 }
     ];
 
+    // Recuperar caché persistente en localStorage si ya hubo actualizaciones reales del mercado
     const STORAGE_KEY = 'ff_market_rates_v1';
     let currencies = JSON.parse(JSON.stringify(defaultCurrencies));
     let lastChangeTimestamp = null;
@@ -1121,7 +1178,9 @@
           ? String(saved.lastChangeTimestamp).replace(/\s*\([^)]*\)\s*$/, '').trim()
           : null;
       }
-    } catch (e) {}
+    } catch (e) {
+      // Ignorar si localStorage no está disponible
+    }
 
     const countryPackages = [
       {
@@ -1318,6 +1377,9 @@
       }
     ];
 
+    // =========================================================================
+    // UTILIDADES DE FORMATO NUMÉRICO (PUNTO DECIMAL '.')
+    // =========================================================================
     function formatNum(num, decimals = 2) {
       if (num === null || num === undefined || isNaN(num)) return '0';
       const fixed = Number(num).toFixed(decimals);
@@ -1373,6 +1435,9 @@
       el.textContent = baseText;
     }
 
+    // =========================================================================
+    // RENDER SECCIÓN 1: EVOLUTIVAS
+    // =========================================================================
     function initEvolutivas() {
       const tbody = document.getElementById('evo-tbody');
       const selFrom = document.getElementById('lvl-from');
@@ -1436,6 +1501,9 @@
       updateCustomFrags();
     }
 
+    // =========================================================================
+    // RENDER SECCIÓN 2: DIVISAS Y ESTATUS
+    // =========================================================================
     function renderCurrencies(changedMap = {}) {
       const grid = document.getElementById('fx-grid');
       grid.innerHTML = currencies.map(c => {
@@ -1465,6 +1533,12 @@
       }).join('');
     }
 
+    // =========================================================================
+    // DETECCIÓN DE CAMBIOS REALES DEL MERCADO (SIN TEMPORIZADOR DE X SEGUNDOS)
+    // =========================================================================
+    // Se ejecuta al cargar la página, cuando el usuario vuelve a enfocar la ventana/pestaña
+    // (visibilitychange / focus) o cuando el navegador recupera conexión (online).
+    // Solo muta el DOM y actualiza la hora en verde si alguna moneda realmente subió o bajó.
     let isCheckingMarket = false;
 
     async function checkRealMarketRates() {
@@ -1474,6 +1548,7 @@
       try {
         const yesterdayDate = new Date(Date.now() - 86400000).toISOString().split('T')[0];
 
+        // Consulta en paralelo dos fuentes reales de mercado para máxima precisión y disponibilidad
         const [resPrimary, resYesterday] = await Promise.all([
           fetch('https://open.er-api.com/v6/latest/COP', { cache: 'no-store' }),
           fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${yesterdayDate}/v1/currencies/cop.json`, { cache: 'no-store' })
@@ -1507,13 +1582,16 @@
             return item;
           }
 
+          // Valor real actual en COP redondeado a 2 decimales
           const realTodayToCop = Math.round((1 / copPerUnitRaw) * 100) / 100;
 
+          // Valor real del día anterior si está disponible
           let realYestToCop = item.prevRate;
           if (yestFromCop && yestFromCop[lowerCode] && yestFromCop[lowerCode] > 0) {
             realYestToCop = Math.round((1 / yestFromCop[lowerCode]) * 100) / 100;
           }
 
+          // Compara si hubo algún cambio real respecto al valor que tenía en pantalla (por mínimo que sea, >= 0.01)
           const diffFromCurrent = Math.round((realTodayToCop - item.rate) * 100) / 100;
           const diffFromYest = Math.round((realYestToCop - item.prevRate) * 100) / 100;
 
@@ -1537,6 +1615,7 @@
           return item;
         });
 
+        // Solo actualiza la interfaz y la marca de tiempo verde si realmente cambió al menos una moneda
         if (hasAnyChange) {
           currencies = updatedCurrencies;
 
@@ -1552,15 +1631,19 @@
           } catch (e) {}
 
           renderCurrencies(changedMap);
-          renderCountries(document.getElementById('country-search').value);
+          renderCountries(document.getElementById('country-search').value, changedMap);
         }
       } catch (err) {
+        // Si no hay red o la API no responde, conserva exactamente los últimos datos reales sin inventar valores
       } finally {
         isCheckingMarket = false;
       }
     }
 
-    function renderCountries(filterText = '') {
+    // =========================================================================
+    // RENDER SECCIÓN 3: PAÍSES, PAQUETES Y MEMBRESÍAS
+    // =========================================================================
+    function renderCountries(filterText = '', changedMap = {}) {
       const grid = document.getElementById('countries-grid');
       const q = filterText.trim().toLowerCase();
 
@@ -1571,6 +1654,12 @@
 
       grid.innerHTML = filtered.map((cp, idx) => {
         const rate = getRate(cp.currencyId);
+        const dir = changedMap[cp.currencyId];
+        const jumpClass = dir === 'up'
+          ? 'country-jump-up'
+          : dir === 'down'
+          ? 'country-jump-down'
+          : '';
 
         let diamondHeaders = '';
         if (cp.isDirectCop) {
@@ -1665,7 +1754,7 @@
         }
 
         return `
-          <article class="country-card">
+          <article class="country-card ${jumpClass}">
             <div class="country-header">
               <span class="country-name">${cp.name}</span>
               <span class="country-rate-tag">1 ${cp.currencyLabel} = ${rate.toFixed(2)} COP</span>
@@ -1710,6 +1799,9 @@
       }
     }
 
+    // =========================================================================
+    // INICIALIZACIÓN Y EVENTOS REACTIVOS
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       updateBogotaClock();
       initEvolutivas();
@@ -1717,8 +1809,10 @@
       renderCountries();
       updateLastUpdatedBadge();
 
+      // Revisión inicial real al cargar
       checkRealMarketRates();
 
+      // Ciclo unificado cada 1s: actualiza reloj Bogotá y cuenta regresiva de 15s
       setInterval(() => {
         if (document.hidden) return;
         updateBogotaClock();
