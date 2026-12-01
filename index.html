@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire | Precios de Diamantes, Divisas y Evolutivas</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <style>
+    :root {
+      --bg-dark: #07080f;
+      --card-bg: rgba(14, 17, 30, 0.78);
+      --card-bg-hover: rgba(22, 27, 48, 0.92);
+      --border-white: rgba(255, 255, 255, 0.85);
+      --border-soft: rgba(255, 255, 255, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #c084fc;
+      --accent-pink: #f472b6;
+      --up-color: #22c55e;
+      --down-color: #ef4444;
+      --neutral-color: #eab308;
+      --neon-green: #39ff14;
+      --radius-15: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    /* Fondo RGB desvanecido animado */
+    .rgb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 0, 128, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(0, 212, 255, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.30), transparent 50%),
+        radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.20), transparent 45%);
+      background-size: 160% 160%;
+      animation: rgbFlow 16s ease-in-out infinite alternate;
+      filter: blur(28px);
+    }
+
+    .rgb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 8, 15, 0.65) 0%, rgba(7, 8, 15, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes rgbFlow {
+      0% {
+        background-position: 0% 0%;
+        filter: blur(28px) hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%;
+        filter: blur(32px) hue-rotate(45deg);
+      }
+      100% {
+        background-position: 20% 100%;
+        filter: blur(28px) hue-rotate(-35deg);
+      }
+    }
+
+    /* Contenedor Principal */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Header / Barra de navegación */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    header:hover {
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-15);
+      border: 1.5px solid var(--border-white);
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand:hover img {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       RELOJ BOGOTÁ COLOMBIA CENTRADO VERTICALMENTE CON ANIMACIÓN RGB EN AGUA
+       ===================================================================== */
+    .bogota-clock-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 26px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bogota-clock-container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(255, 255, 255, 0.16), 0 0 24px rgba(57, 255, 20, 0.18);
+    }
+
+    .bogota-clock-container:active {
+      transform: scale(0.99);
+    }
+
+    /* Ondulación sutil tipo agua en el fondo del contenedor del reloj */
+    .bogota-clock-container::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.14), rgba(168, 85, 247, 0.12), rgba(255, 0, 128, 0.10), transparent 70%);
+      animation: waterRipple 7s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes waterRipple {
+      0% {
+        transform: translate(-4%, -3%) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate(4%, 3%) scale(1.08) rotate(3deg);
+      }
+      100% {
+        transform: translate(-2%, 4%) scale(1.02) rotate(-3deg);
+      }
+    }
+
+    .clock-city-label {
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Hora Bogotá con animación RGB líquida como moviéndose en el agua */
+    .bogota-time {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(
+        115deg,
+        #00f5d4 0%,
+        #00bbf9 20%,
+        #9b5de5 40%,
+        #f15bb5 60%,
+        #fee440 80%,
+        #00f5d4 100%
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbWaterText 5.5s ease-in-out infinite, floatInWater 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 4px 14px rgba(0, 187, 249, 0.35));
+      user-select: none;
+    }
+
+    @keyframes rgbWaterText {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes floatInWater {
+      0%, 100% {
+        transform: translateY(0px) skewX(0deg);
+      }
+      33% {
+        transform: translateY(-2.5px) skewX(-1.2deg);
+      }
+      66% {
+        transform: translateY(2px) skewX(1.2deg);
+      }
+    }
+
+    /* Fecha debajo del reloj en verde fosforescente con sombreado vertical */
+    .bogota-date {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      font-size: clamp(0.98rem, 2.2vw, 1.22rem);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--neon-green);
+      text-shadow:
+        0 2px 3px rgba(0, 0, 0, 0.95),
+        0 6px 12px rgba(57, 255, 20, 0.65),
+        0 -4px 10px rgba(57, 255, 20, 0.35),
+        0 10px 22px rgba(57, 255, 20, 0.45);
+    }
+
+    /* Secciones */
+    section {
+      margin-bottom: 38px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 20px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #07080f;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Etiqueta verde de última actualización por cambio real detectado */
+    .last-updated-badge {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      border-radius: var(--radius-15);
+      padding: 6px 14px;
+      text-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .last-updated-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Tarjetas base con borde 15px blanco y animaciones hover/active */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 20px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  background-color 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-bg-hover);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14),
+                  0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    /* SECCIÓN 1: EVOLUTIVAS */
+    .evo-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .evo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-15);
+      border: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.1);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    tbody tr {
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    tbody tr:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    tfoot td {
+      background: rgba(56, 189, 248, 0.16);
+      font-weight: 800;
+      color: #ffffff;
+      border-top: 1.5px solid var(--border-white);
+      border-bottom: none;
+    }
+
+    .unit-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .unit-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .unit-box:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.16);
+    }
+
+    .unit-box:active {
+      transform: scale(0.96);
+    }
+
+    .unit-box .label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .unit-box .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .calc-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 16px;
+    }
+
+    .calc-box h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-15);
+      border: 1.5px solid var(--border-white);
+      background: rgba(10, 13, 24, 0.9);
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .res-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 10px 6px;
+    }
+
+    .res-pill span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .res-pill strong {
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    /* SECCIÓN 2: DIVISAS Y ESTATUS AUTOMÁTICO */
+    .fx-status-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .fx-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.3s ease;
+    }
+
+    .fx-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-bg-hover);
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.15);
+    }
+
+    .fx-card:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes rateFlashUp {
+      0% { box-shadow: 0 0 0 rgba(34, 197, 94, 0); border-color: #22c55e; }
+      50% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.65); border-color: #22c55e; }
+      100% { box-shadow: none; border-color: var(--border-white); }
+    }
+
+    @keyframes rateFlashDown {
+      0% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); border-color: #ef4444; }
+      50% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.65); border-color: #ef4444; }
+      100% { box-shadow: none; border-color: var(--border-white); }
+    }
+
+    .flash-up {
+      animation: rateFlashUp 1.6s ease;
+    }
+
+    .flash-down {
+      animation: rateFlashDown 1.6s ease;
+    }
+
+    .fx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fx-country {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .fx-code {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-15);
+      border: 1px solid var(--border-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .fx-val-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fx-rate {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-15);
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .status-up {
+      color: var(--up-color);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .status-down {
+      color: var(--down-color);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .status-flat {
+      color: var(--neutral-color);
+      background: rgba(234, 179, 8, 0.12);
+    }
+
+    .fx-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* SECCIÓN 3: PAÍSES, PAQUETES DE DIAMANTES Y MEMBRESÍAS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 16px;
+      border-radius: var(--radius-15);
+      border: 1.5px solid var(--border-white);
+      background: var(--card-bg);
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+    }
+
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 440px) {
+      .countries-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .country-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .country-card:hover {
+      transform: translateY(-5px);
+      background: var(--card-bg-hover);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16),
+                  0 0 20px rgba(192, 132, 252, 0.25);
+    }
+
+    .country-card:active {
+      transform: scale(0.985);
+    }
+
+    .country-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .country-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .country-rate-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-15);
+      border: 1px solid var(--border-white);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+    }
+
+    .sub-block-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .cop-cell {
+      font-weight: 700;
+      color: #86efac;
+    }
+
+    .disc-cell {
+      color: #f9a8d4;
+      font-weight: 600;
+    }
+
+    .quick-calc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+      font-size: 0.82rem;
+    }
+
+    .quick-calc input {
+      width: 110px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .quick-calc-out {
+      margin-left: auto;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border: 1.5px solid var(--border-white);
+      border-radius: var(--radius-15);
+      background: var(--card-bg);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="rgb-backdrop"></div>
+  <div class="rgb-overlay"></div>
+
+  <div class="container">
+    <!-- ENCABEZADO -->
+    <header>
+      <div class="brand">
+        <img src="/icon.png" alt="Icono Free Fire" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <h1>FREE FIRE • PRECIOS &amp; DIVISAS</h1>
+          <p>Tabla oficial de evolutivas, tasas de cambio y paquetes convertidos a COP</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#seccion-evolutivas" class="nav-btn">1. Evolutivas</a>
+        <a href="#seccion-divisas" class="nav-btn">2. Monedas &amp; Estatus</a>
+        <a href="#seccion-paises" class="nav-btn">3. Precios por País</a>
+      </nav>
+    </header>
+
+    <!-- RELOJ BOGOTÁ COLOMBIA CENTRADO VERTICALMENTE -->
+    <div class="bogota-clock-container" aria-label="Hora y fecha oficial de Bogotá, Colombia">
+      <div class="clock-city-label">Hora Oficial • Bogotá, Colombia</div>
+      <div class="bogota-time" id="bogota-time">--:--:-- --</div>
+      <div class="bogota-date" id="bogota-date">Cargando fecha...</div>
+    </div>
+
+    <!-- SECCIÓN 1: EVOLUTIVAS Y FRAGMENTOS -->
+    <section id="seccion-evolutivas">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="badge-num">1</span>
+          <span>Armas Evolutivas — Fragmentos y Costo en Diamantes</span>
+        </div>
+      </div>
+
+      <div class="evo-grid">
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nivel</th>
+                  <th>Fragmentos</th>
+                  <th>Precio (Diamantes)</th>
+                </tr>
+              </thead>
+              <tbody id="evo-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td>TOTAL</td>
+                  <td id="evo-total-frag">2150</td>
+                  <td id="evo-total-diam">21500 💎</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div class="unit-cards">
+              <div class="unit-box">
+                <div class="label">1 Fragmento</div>
+                <div class="val">10 Diamantes</div>
+              </div>
+              <div class="unit-box">
+                <div class="label">1 Caja de Fragmentos</div>
+                <div class="val">50 Diamantes</div>
+              </div>
+            </div>
+
+            <div class="calc-box">
+              <h3>Calculadora de Evolución (Sumatoria por Rango de Nivel)</h3>
+              <div class="calc-controls">
+                <div class="input-group">
+                  <label for="lvl-from">Nivel Actual</label>
+                  <select id="lvl-from"></select>
+                </div>
+                <div class="input-group">
+                  <label for="lvl-to">Nivel Objetivo</label>
+                  <select id="lvl-to"></select>
+                </div>
+              </div>
+              <div class="calc-results">
+                <div class="res-pill">
+                  <span>Fragmentos</span>
+                  <strong id="calc-frag">2150</strong>
+                </div>
+                <div class="res-pill">
+                  <span>Diamantes</span>
+                  <strong id="calc-diam">21500</strong>
+                </div>
+                <div class="res-pill">
+                  <span>Cajas (50 💎)</span>
+                  <strong id="calc-boxes">430</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 10px; color: var(--accent-cyan);">Resumen de Conversión Evolutiva</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">
+              Cada fragmento evolutivo equivale directamente a <strong>10 diamantes</strong> en tienda, mientras que cada caja equivale a <strong>50 diamantes</strong> (5 fragmentos base).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Equivalencia</th>
+                    <th>Cajas necesarias</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nivel 1 → Nivel 4</td>
+                    <td>210 Frag. / 2100 💎</td>
+                    <td>42 Cajas</td>
+                  </tr>
+                  <tr>
+                    <td>Nivel 1 → Nivel 6</td>
+                    <td>850 Frag. / 8500 💎</td>
+                    <td>170 Cajas</td>
+                  </tr>
+                  <tr>
+                    <td>Nivel 1 → Nivel 7</td>
+                    <td>1450 Frag. / 14500 💎</td>
+                    <td>290 Cajas</td>
+                  </tr>
+                  <tr>
+                    <td>Nivel 1 → Nivel 8 (Máx)</td>
+                    <td>2150 Frag. / 21500 💎</td>
+                    <td>430 Cajas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <h3>Conversor Rápido: Fragmentos ↔ Diamantes ↔ Cajas</h3>
+            <div class="input-group" style="margin-bottom: 10px;">
+              <label for="custom-frags">Ingresa cantidad de fragmentos que te faltan:</label>
+              <input type="number" id="custom-frags" min="0" value="100" />
+            </div>
+            <div class="calc-results">
+              <div class="res-pill">
+                <span>Fragmentos</span>
+                <strong id="out-custom-frag">100</strong>
+              </div>
+              <div class="res-pill">
+                <span>Valor en 💎</span>
+                <strong id="out-custom-diam">1000</strong>
+              </div>
+              <div class="res-pill">
+                <span>Cajas aprox.</span>
+                <strong id="out-custom-box">20</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: VALOR DE MONEDAS Y ESTATUS AUTOMÁTICO -->
+    <section id="seccion-divisas">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="badge-num">2</span>
+          <span>Valor de Divisas a COP y Estatus Automático</span>
+        </div>
+        <div class="last-updated-badge" id="last-updated-label">
+          Actualizado: Sin cambios nuevos aún (Valores base del mercado)
+        </div>
+      </div>
+
+      <p class="fx-status-note">
+        El sistema escucha el mercado real y solo actualiza el registro cuando detecta una variación real (por mínima que sea) respecto al valor anterior, recalculando el <strong>ESTATUS</strong> y todos los paquetes en COP al instante.
+      </p>
+
+      <div class="fx-grid" id="fx-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 3: PAÍSES, DIAMANTES Y MEMBRESÍAS -->
+    <section id="seccion-paises">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="badge-num">3</span>
+          <span>Paquetes de Diamantes y Membresías por País</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="country-search"
+          class="search-input"
+          placeholder="Buscar país o moneda (ej. Colombia, Chile, MXN, DOP, Perú...)"
+        />
+      </div>
+
+      <div class="countries-grid" id="countries-grid"></div>
+    </section>
+
+    <footer>
+      Precios y conversiones automáticas a Pesos Colombianos (COP) • Formato decimal con punto (.)
+    </footer>
+  </div>
+
+  <script>
+    function updateBogotaClock() {
+      const now = new Date();
+      const timeFormatter = new Intl.DateTimeFormat('es-CO', {
+        timeZone: 'America/Bogota',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      const datePartsFormatter = new Intl.DateTimeFormat('es-CO', {
+        timeZone: 'America/Bogota',
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      const parts = datePartsFormatter.formatToParts(now);
+      const getPart = (type) => {
+        const found = parts.find(p => p.type === type);
+        return found ? found.value : '';
+      };
+      const capitalize = (str) => str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+      const weekday = capitalize(getPart('weekday'));
+      const day = getPart('day');
+      const month = capitalize(getPart('month'));
+      const year = getPart('year');
+
+      document.getElementById('bogota-time').textContent = timeFormatter.format(now);
+      document.getElementById('bogota-date').textContent = `${weekday} ${day} ${month} ${year}`;
+    }
+
+    const evoLevels = [
+      { level: 1, fragments: 0, diamonds: 0 },
+      { level: 2, fragments: 30, diamonds: 300 },
+      { level: 3, fragments: 60, diamonds: 600 },
+      { level: 4, fragments: 120, diamonds: 1200 },
+      { level: 5, fragments: 240, diamonds: 2400 },
+      { level: 6, fragments: 400, diamonds: 4000 },
+      { level: 7, fragments: 600, diamonds: 6000 },
+      { level: 8, fragments: 700, diamonds: 7000 }
+    ];
+
+    const defaultCurrencies = [
+      { id: 'USD', code: 'USD', country: 'EE UU', rate: 3499.35, prevRate: 3487.18 },
+      { id: 'EUR', code: 'EUR', country: 'EUROPA', rate: 3815.20, prevRate: 3693.10 },
+      { id: 'CNY', code: 'CNY', country: 'CHINA', rate: 525.07, prevRate: 523.25 },
+      { id: 'JPY', code: 'JPY', country: 'JAPON', rate: 21.93, prevRate: 21.86 },
+      { id: 'KRW', code: 'KRW', country: 'SUR KOREA', rate: 2.64, prevRate: 2.61 },
+      { id: 'DOP', code: 'DOP', country: 'RD', rate: 58.14, prevRate: 58.26 },
+      { id: 'CLP', code: 'CLP', country: 'CHILE', rate: 3.39, prevRate: 3.38 },
+      { id: 'CRC', code: 'CRC', country: 'COSTA RICA', rate: 7.89, prevRate: 7.60 },
+      { id: 'SVC', code: 'SVC', country: 'SALVADOR', rate: 400.24, prevRate: 388.27 },
+      { id: 'BOB', code: 'BOB', country: 'BOLIVIA', rate: 295.01, prevRate: 284.89 },
+      { id: 'GTQ', code: 'GTQ', country: 'GUATEMALA', rate: 457.78, prevRate: 441.40 },
+      { id: 'MXN', code: 'MXN', country: 'MEXICO', rate: 177.39, prevRate: 173.22 },
+      { id: 'NIO', code: 'NIO', country: 'NICARAGUA', rate: 95.35, prevRate: 91.69 },
+      { id: 'PYG', code: 'PYG', country: 'PARAGUAY', rate: 0.55, prevRate: 0.54 },
+      { id: 'PEN', code: 'PEN', country: 'PERU', rate: 1006.35, prevRate: 1005.90 },
+      { id: 'UYU', code: 'UYU', country: 'URUGUAY', rate: 86.15, prevRate: 82.93 },
+      { id: 'COP', code: 'COP', country: 'COLOMBIA', rate: 1.00, prevRate: 0.97 }
+    ];
+
+    const STORAGE_KEY = 'ff_market_rates_v1';
+    let currencies = JSON.parse(JSON.stringify(defaultCurrencies));
+    let lastChangeTimestamp = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.currencies) && saved.currencies.length === defaultCurrencies.length) {
+        currencies = saved.currencies;
+        lastChangeTimestamp = saved.lastChangeTimestamp || null;
+      }
+    } catch (e) {}
+
+    const countryPackages = [
+      {
+        name: 'COLOMBIA', currencyId: 'COP', currencyLabel: 'COP', isDirectCop: true,
+        diamonds: [
+          { pack: '100 + 10', price: 4200 }, { pack: '310 + 31', price: 12000 },
+          { pack: '520 + 52', price: 19600 }, { pack: '1060 + 106', price: 38600 },
+          { pack: '2180 + 218', price: 76800 }, { pack: '5600 + 560', price: 182400 }
+        ],
+        memberships: []
+      },
+      {
+        name: 'REPÚBLICA DOMINICANA', currencyId: 'DOP', currencyLabel: 'DOP', hasDiscount: true,
+        diamonds: [
+          { pack: '100 + 10', price: 57, discount: 28 }, { pack: '310 + 31', price: 170, discount: 85 },
+          { pack: '520 + 52', price: 283, discount: 141 }, { pack: '1060 + 106', price: 567, discount: 283 },
+          { pack: '2180 + 218', price: 1134, discount: 567 }, { pack: '5600 + 560', price: 2835, discount: 1417 }
+        ],
+        memberships: []
+      },
+      {
+        name: 'CHILE', currencyId: 'CLP', currencyLabel: 'CLP',
+        diamonds: [
+          { pack: '100 + 10', price: 830 }, { pack: '310 + 31', price: 2490 },
+          { pack: '520 + 52', price: 4316 }, { pack: '1060 + 106', price: 7820 },
+          { pack: '2180 + 218', price: 15520 }, { pack: '5600 + 560', price: 39500 }
+        ],
+        memberships: [
+          { name: 'Básica', price: 570 }, { name: 'Semanal', price: 1565 }, { name: 'Mensual', price: 10200 }
+        ]
+      },
+      {
+        name: 'COSTA RICA', currencyId: 'CRC', currencyLabel: 'CRC',
+        diamonds: [
+          { pack: '100 + 10', price: 630 }, { pack: '310 + 31', price: 1900 },
+          { pack: '520 + 52', price: 3100 }, { pack: '1060 + 106', price: 6200 },
+          { pack: '2180 + 218', price: 12400 }, { pack: '5600 + 560', price: 29600 }
+        ],
+        memberships: [
+          { name: 'Tarjeta PB', price: 1600 }, { name: 'Semanal', price: 1200 }, { name: 'Mensual', price: 6500 }
+        ]
+      },
+      {
+        name: 'BOLIVIA', currencyId: 'BOB', currencyLabel: 'BOB',
+        diamonds: [
+          { pack: '100 + 10', price: 12 }, { pack: '310 + 31', price: 37.2 },
+          { pack: '520 + 52', price: 59.6 }, { pack: '1060 + 106', price: 120.8 },
+          { pack: '2180 + 218', price: 240 }, { pack: '5600 + 560', price: 574.5 }
+        ],
+        memberships: [
+          { name: 'Básica', price: 3.39 }, { name: 'Semanal', price: 14.99 }, { name: 'Mensual', price: 76.6 }
+        ]
+      },
+      {
+        name: 'GUATEMALA', currencyId: 'GTQ', currencyLabel: 'GTQ',
+        diamonds: [
+          { pack: '100 + 10', price: 8 }, { pack: '310 + 31', price: 24 },
+          { pack: '520 + 52', price: 39 }, { pack: '1060 + 106', price: 78 },
+          { pack: '2180 + 218', price: 156 }, { pack: '5600 + 560', price: 388 }
+        ],
+        memberships: [
+          { name: 'Básica', price: 3.78 }, { name: 'Tarjeta PB', price: 22.99 }, { name: 'Mensual', price: 0 }
+        ]
+      },
+      {
+        name: 'URUGUAY', currencyId: 'UYU', currencyLabel: 'UYU',
+        diamonds: [
+          { pack: '100 + 10', price: 45 }, { pack: '310 + 31', price: 129 },
+          { pack: '520 + 52', price: 215 }, { pack: '1060 + 106', price: 429 },
+          { pack: '2180 + 218', price: 859 }, { pack: '5600 + 560', price: 2129 }
+        ],
+        memberships: [
+          { name: 'Tarjeta PB', price: 120 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+        ]
+      },
+      {
+        name: 'MÉXICO', currencyId: 'MXN', currencyLabel: 'MXN',
+        diamonds: [
+          { pack: '100 + 10', price: 19 }, { pack: '310 + 31', price: 59 },
+          { pack: '520 + 52', price: 99 }, { pack: '1060 + 106', price: 199 },
+          { pack: '2180 + 218', price: 379 }, { pack: '5600 + 560', price: 949 }
+        ],
+        memberships: [
+          { name: 'Básica', price: 9 }, { name: 'Semanal', price: 39 }, { name: 'Mensual', price: 187 }
+        ]
+      },
+      {
+        name: 'NICARAGUA', currencyId: 'NIO', currencyLabel: 'NIO',
+        diamonds: [
+          { pack: '100 + 10', price: 36 }, { pack: '310 + 31', price: 108 },
+          { pack: '520 + 52', price: 181 }, { pack: '1060 + 106', price: 364 },
+          { pack: '2180 + 218', price: 730 }, { pack: '5600 + 560', price: 1.827 }
+        ],
+        memberships: [
+          { name: 'Tarjeta PB', price: 110 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+        ]
+      },
+      {
+        name: 'PARAGUAY', currencyId: 'PYG', currencyLabel: 'PYG',
+        diamonds: [
+          { pack: '100 + 10', price: 6899 }, { pack: '310 + 31', price: 20899 },
+          { pack: '520 + 52', price: 34799 }, { pack: '1060 + 106', price: 69599 },
+          { pack: '2180 + 218', price: 139199 }, { pack: '5600 + 560', price: 347999 }
+        ],
+        memberships: [
+          { name: 'Tarjeta PB', price: 20000 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+        ]
+      },
+      {
+        name: 'PERÚ', currencyId: 'PEN', currencyLabel: 'PEN',
+        diamonds: [
+          { pack: '100 + 10', price: 3.9 }, { pack: '310 + 31', price: 11.5 },
+          { pack: '520 + 52', price: 19.5 }, { pack: '1060 + 106', price: 38.5 },
+          { pack: '2180 + 218', price: 75.9 }, { pack: '5600 + 560', price: 193 }
+        ],
+        memberships: [
+          { name: 'Básica', price: 2 }, { name: 'Semanal', price: 8.5 }, { name: 'Mensual', price: 48.5 }
+        ]
+      }
+    ];
+
+    function formatNum(num, decimals = 2) {
+      if (num === null || num === undefined || isNaN(num)) return '0';
+      const fixed = Number(num).toFixed(decimals);
+      return parseFloat(fixed).toString();
+    }
+
+    function getRate(currencyId) {
+      const found = currencies.find(c => c.id === currencyId);
+      return found ? found.rate : 1;
+    }
+
+    function computeStatus(rate, prevRate) {
+      const dif = Math.round((rate - prevRate) * 100) / 100;
+      if (dif > 0) return { text: `▲ +${dif}`, cls: 'status-up' };
+      if (dif < 0) return { text: `▼ ${dif}`, cls: 'status-down' };
+      return { text: '— 0', cls: 'status-flat' };
+    }
+
+    function updateLastUpdatedBadge(customMsg) {
+      const el = document.getElementById('last-updated-label');
+      if (customMsg) {
+        el.textContent = customMsg;
+      } else if (lastChangeTimestamp) {
+        el.textContent = `Actualizado: ${lastChangeTimestamp}`;
+      } else {
+        el.textContent = 'Actualizado: Esperando variación real del mercado';
+      }
+    }
+
+    function initEvolutivas() {
+      const tbody = document.getElementById('evo-tbody');
+      const selFrom = document.getElementById('lvl-from');
+      const selTo = document.getElementById('lvl-to');
+
+      tbody.innerHTML = evoLevels.map(row => `
+        <tr>
+          <td><strong>Nivel ${row.level}</strong></td>
+          <td>${row.fragments}</td>
+          <td style="color: var(--accent-cyan); font-weight: 700;">${row.diamonds} 💎</td>
+        </tr>
+      `).join('');
+
+      evoLevels.forEach(row => {
+        const opt1 = document.createElement('option');
+        opt1.value = row.level;
+        opt1.textContent = `Nivel ${row.level}`;
+        selFrom.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = row.level;
+        opt2.textContent = `Nivel ${row.level}`;
+        selTo.appendChild(opt2);
+      });
+
+      selFrom.value = '1';
+      selTo.value = '8';
+
+      function updateRangeCalc() {
+        const from = parseInt(selFrom.value, 10);
+        const to = parseInt(selTo.value, 10);
+        let sumFrag = 0;
+        let sumDiam = 0;
+        if (to > from) {
+          evoLevels.forEach(item => {
+            if (item.level > from && item.level <= to) {
+              sumFrag += item.fragments;
+              sumDiam += item.diamonds;
+            }
+          });
+        }
+        document.getElementById('calc-frag').textContent = sumFrag;
+        document.getElementById('calc-diam').textContent = `${sumDiam} 💎`;
+        document.getElementById('calc-boxes').textContent = Math.ceil(sumDiam / 50);
+      }
+
+      selFrom.addEventListener('change', updateRangeCalc);
+      selTo.addEventListener('change', updateRangeCalc);
+      updateRangeCalc();
+
+      const customInput = document.getElementById('custom-frags');
+      function updateCustomFrags() {
+        const frags = Math.max(0, parseFloat(customInput.value) || 0);
+        const diams = frags * 10;
+        const boxes = Math.ceil(diams / 50);
+        document.getElementById('out-custom-frag').textContent = formatNum(frags, 2);
+        document.getElementById('out-custom-diam').textContent = `${formatNum(diams, 2)} 💎`;
+        document.getElementById('out-custom-box').textContent = boxes;
+      }
+      customInput.addEventListener('input', updateCustomFrags);
+      updateCustomFrags();
+    }
+
+    function renderCurrencies(changedMap = {}) {
+      const grid = document.getElementById('fx-grid');
+      grid.innerHTML = currencies.map(c => {
+        const st = computeStatus(c.rate, c.prevRate);
+        const flashClass = changedMap[c.id] === 'up'
+          ? 'flash-up'
+          : changedMap[c.id] === 'down'
+          ? 'flash-down'
+          : '';
+
+        return `
+          <div class="fx-card ${flashClass}">
+            <div class="fx-top">
+              <span class="fx-country">${c.country}</span>
+              <span class="fx-code">${c.code} → COP</span>
+            </div>
+            <div class="fx-val-row">
+              <span class="fx-rate">${c.rate.toFixed(2)}</span>
+              <span class="status-pill ${st.cls}">${st.text}</span>
+            </div>
+            <div class="fx-sub">
+              <span>Ayer: ${c.prevRate.toFixed(2)}</span>
+              <span>1 ${c.code} = ${c.rate.toFixed(2)} COP</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let isCheckingMarket = false;
+
+    async function checkRealMarketRates() {
+      if (isCheckingMarket) return;
+      isCheckingMarket = true;
+
+      try {
+        const yesterdayDate = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+        const [resPrimary, resYesterday] = await Promise.all([
+          fetch('https://open.er-api.com/v6/latest/COP', { cache: 'no-store' }),
+          fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${yesterdayDate}/v1/currencies/cop.json`, { cache: 'no-store' })
+        ]);
+
+        if (!resPrimary.ok) return;
+        const primaryData = await resPrimary.json();
+        const ratesFromCop = primaryData && primaryData.rates ? primaryData.rates : null;
+        if (!ratesFromCop) return;
+
+        let yestFromCop = null;
+        if (resYesterday && resYesterday.ok) {
+          const yestData = await resYesterday.json();
+          yestFromCop = yestData && yestData.cop ? yestData.cop : null;
+        }
+
+        let hasAnyChange = false;
+        const changedMap = {};
+        const changedCodes = [];
+
+        const updatedCurrencies = currencies.map(item => {
+          if (item.code === 'COP') return item;
+
+          const upperCode = item.code.toUpperCase();
+          const lowerCode = item.code.toLowerCase();
+          const copPerUnitRaw = ratesFromCop[upperCode];
+
+          if (!copPerUnitRaw || copPerUnitRaw <= 0) return item;
+
+          const realTodayToCop = Math.round((1 / copPerUnitRaw) * 100) / 100;
+
+          let realYestToCop = item.prevRate;
+          if (yestFromCop && yestFromCop[lowerCode] && yestFromCop[lowerCode] > 0) {
+            realYestToCop = Math.round((1 / yestFromCop[lowerCode]) * 100) / 100;
+          }
+
+          const diffFromCurrent = Math.round((realTodayToCop - item.rate) * 100) / 100;
+          const diffFromYest = Math.round((realYestToCop - item.prevRate) * 100) / 100;
+
+          if (diffFromCurrent !== 0 || diffFromYest !== 0) {
+            hasAnyChange = true;
+            if (diffFromCurrent > 0) {
+              changedMap[item.id] = 'up';
+              changedCodes.push(`${item.code} ▲`);
+            } else if (diffFromCurrent < 0) {
+              changedMap[item.id] = 'down';
+              changedCodes.push(`${item.code} ▼`);
+            }
+
+            return {
+              ...item,
+              rate: realTodayToCop,
+              prevRate: realYestToCop
+            };
+          }
+
+          return item;
+        });
+
+        if (hasAnyChange) {
+          currencies = updatedCurrencies;
+
+          const bogotaNowStr = new Intl.DateTimeFormat('es-CO', {
+            timeZone: 'America/Bogota',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+          }).format(new Date());
+
+          const summary = changedCodes.length > 0 ? ` (${changedCodes.join(', ')})` : '';
+          lastChangeTimestamp = `${bogotaNowStr}${summary}`;
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              currencies,
+              lastChangeTimestamp
+            }));
+          } catch (e) {}
+
+          renderCurrencies(changedMap);
+          renderCountries(document.getElementById('country-search').value);
+          updateLastUpdatedBadge();
+        }
+      } catch (err) {
+      } finally {
+        isCheckingMarket = false;
+      }
+    }
+
+    function renderCountries(filterText = '') {
+      const grid = document.getElementById('countries-grid');
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = countryPackages.filter(cp =>
+        cp.name.toLowerCase().includes(q) ||
+        cp.currencyLabel.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map((cp, idx) => {
+        const rate = getRate(cp.currencyId);
+
+        let diamondHeaders = '';
+        if (cp.isDirectCop) {
+          diamondHeaders = `<tr><th>Diamantes</th><th>Precio (COP)</th></tr>`;
+        } else if (cp.hasDiscount) {
+          diamondHeaders = `<tr><th>Diamantes</th><th>${cp.currencyLabel}</th><th>COP</th><th>Desc.</th><th>COP</th></tr>`;
+        } else {
+          diamondHeaders = `<tr><th>Diamantes</th><th>${cp.currencyLabel}</th><th>COP</th></tr>`;
+        }
+
+        const diamondRows = cp.diamonds.map(d => {
+          if (cp.isDirectCop) {
+            return `<tr><td><strong>${d.pack}</strong> 💎</td><td class="cop-cell">${formatNum(d.price, 2)}</td></tr>`;
+          } else if (cp.hasDiscount) {
+            const copNormal = d.price * rate;
+            const copDesc = d.discount * rate;
+            return `
+              <tr>
+                <td><strong>${d.pack}</strong> 💎</td>
+                <td>${formatNum(d.price, 3)}</td>
+                <td class="cop-cell">${formatNum(copNormal, 2)}</td>
+                <td class="disc-cell">${formatNum(d.discount, 3)}</td>
+                <td class="cop-cell">${formatNum(copDesc, 2)}</td>
+              </tr>
+            `;
+          } else {
+            const copVal = d.price * rate;
+            return `
+              <tr>
+                <td><strong>${d.pack}</strong> 💎</td>
+                <td>${formatNum(d.price, 3)}</td>
+                <td class="cop-cell">${formatNum(copVal, 2)}</td>
+              </tr>
+            `;
+          }
+        }).join('');
+
+        let membershipHtml = '';
+        if (cp.memberships && cp.memberships.length > 0) {
+          const memRows = cp.memberships.map(m => {
+            const memCop = m.price * rate;
+            return `
+              <tr>
+                <td><strong>${m.name}</strong></td>
+                <td>${formatNum(m.price, 2)}</td>
+                <td class="cop-cell">${formatNum(memCop, 2)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          membershipHtml = `
+            <div>
+              <div class="sub-block-title">Membresías y Tarjeta PB</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Membresía</th>
+                      <th>${cp.currencyLabel}</th>
+                      <th>COP</th>
+                    </tr>
+                  </thead>
+                  <tbody>${memRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="country-card">
+            <div class="country-header">
+              <span class="country-name">${cp.name}</span>
+              <span class="country-rate-tag">1 ${cp.currencyLabel} = ${rate.toFixed(2)} COP</span>
+            </div>
+
+            <div>
+              <div class="sub-block-title">Recarga de Diamantes</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>${diamondHeaders}</thead>
+                  <tbody>${diamondRows}</tbody>
+                </table>
+              </div>
+            </div>
+
+            ${membershipHtml}
+
+            <div class="quick-calc">
+              <span>Multiplicar ${cp.currencyLabel}:</span>
+              <input
+                type="number"
+                step="any"
+                min="0"
+                placeholder="Monto"
+                data-rate="${rate}"
+                data-target="qout-${idx}"
+                oninput="updateQuickCalc(this)"
+              />
+              <span class="quick-calc-out" id="qout-${idx}">0.00 COP</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateQuickCalc(inputEl) {
+      const val = parseFloat(inputEl.value) || 0;
+      const rate = parseFloat(inputEl.dataset.rate) || 1;
+      const target = document.getElementById(inputEl.dataset.target);
+      if (target) {
+        target.textContent = `${(val * rate).toFixed(2)} COP`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateBogotaClock();
+      setInterval(updateBogotaClock, 1000);
+
+      initEvolutivas();
+      renderCurrencies();
+      renderCountries();
+      updateLastUpdatedBadge();
+
+      checkRealMarketRates();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkRealMarketRates();
+        }
+      });
+
+      window.addEventListener('focus', checkRealMarketRates);
+      window.addEventListener('online', checkRealMarketRates);
+
+      document.getElementById('country-search').addEventListener('input', (e) => {
+        renderCountries(e.target.value);
+      });
+    });
+  </script>
+</body>
+</html>
+ 
