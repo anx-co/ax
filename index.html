@@ -56,7 +56,7 @@
         radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.20), transparent 45%);
       background-size: 160% 160%;
       animation: rgbFlow 16s ease-in-out infinite alternate;
-      filter: blur(28px);
+      filter: blur(18px); will-change: transform, filter;
     }
 
     .rgb-overlay {
@@ -92,7 +92,7 @@
     /* Header / Barra de navegación */
     header {
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(8px);
       border: 1.5px solid var(--border-white);
       border-radius: var(--radius-15);
       padding: 18px 24px;
@@ -181,7 +181,7 @@
        ===================================================================== */
     .bogota-clock-container {
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(8px);
       border: 1.5px solid var(--border-white);
       border-radius: var(--radius-15);
       padding: 26px 20px;
@@ -321,7 +321,7 @@
       background: var(--card-bg);
       border: 1.5px solid var(--border-white);
       border-radius: var(--radius-15);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
     }
 
     .section-title {
@@ -366,7 +366,7 @@
     /* Tarjetas base con borde 15px blanco y animaciones hover/active */
     .card {
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(8px);
       border: 1.5px solid var(--border-white);
       border-radius: var(--radius-15);
       padding: 20px;
@@ -587,6 +587,7 @@
       transform: scale(0.97);
     }
 
+    /* Destello sutil cuando una moneda detecta cambio real en el mercado */
     @keyframes rateFlashUp {
       0% { box-shadow: 0 0 0 rgba(34, 197, 94, 0); border-color: #22c55e; }
       50% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.65); border-color: #22c55e; }
@@ -709,7 +710,7 @@
 
     .country-card {
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(8px);
       border: 1.5px solid var(--border-white);
       border-radius: var(--radius-15);
       padding: 18px;
@@ -775,6 +776,7 @@
       font-weight: 600;
     }
 
+    /* Multiplicador interactivo rápido por país */
     .quick-calc {
       display: flex;
       align-items: center;
@@ -845,6 +847,7 @@
       </div>
 
       <div class="evo-grid">
+        <!-- Primera parte: Nivel, Fragmentos y Precio en Diamantes + Sumatoria debajo -->
         <div class="card">
           <div class="table-wrap">
             <table>
@@ -855,7 +858,9 @@
                   <th>Precio (Diamantes)</th>
                 </tr>
               </thead>
-              <tbody id="evo-tbody"></tbody>
+              <tbody id="evo-tbody">
+                <!-- Generado por JS -->
+              </tbody>
               <tfoot>
                 <tr>
                   <td>TOTAL</td>
@@ -866,6 +871,7 @@
             </table>
           </div>
 
+          <!-- Justo debajo de la tabla de fragmentos: valor individual, por caja y sumatoria/calculadora -->
           <div style="margin-top: 16px;">
             <div class="unit-cards">
               <div class="unit-box">
@@ -908,6 +914,7 @@
           </div>
         </div>
 
+        <!-- Resumen de referencia rápida de equivalencias -->
         <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
           <div>
             <h3 style="font-size: 1.05rem; margin-bottom: 10px; color: var(--accent-cyan);">Resumen de Conversión Evolutiva</h3>
@@ -990,10 +997,12 @@
         El sistema escucha el mercado real y solo actualiza el registro cuando detecta una variación real (por mínima que sea) respecto al valor anterior, recalculando el <strong>ESTATUS</strong> y todos los paquetes en COP al instante.
       </p>
 
-      <div class="fx-grid" id="fx-grid"></div>
+      <div class="fx-grid" id="fx-grid">
+        <!-- Tarjetas de monedas generadas por JS en el orden exacto del Excel -->
+      </div>
     </section>
 
-    <!-- SECCIÓN 3: PAÍSES, DIAMANTES Y MEMBRESÍAS -->
+    <!-- SECCIÓN 3: PAÍSES, PAQUETES DE DIAMANTES Y MEMBRESÍAS -->
     <section id="seccion-paises">
       <div class="section-header">
         <div class="section-title">
@@ -1011,7 +1020,9 @@
         />
       </div>
 
-      <div class="countries-grid" id="countries-grid"></div>
+      <div class="countries-grid" id="countries-grid">
+        <!-- Tarjetas de los 11 países con sus paquetes y membresías generadas por JS -->
+      </div>
     </section>
 
     <footer>
@@ -1020,8 +1031,12 @@
   </div>
 
   <script>
+    // =========================================================================
+    // RELOJ EN VIVO DE BOGOTÁ, COLOMBIA (America/Bogota)
+    // =========================================================================
     function updateBogotaClock() {
       const now = new Date();
+
       const timeFormatter = new Intl.DateTimeFormat('es-CO', {
         timeZone: 'America/Bogota',
         hour: '2-digit',
@@ -1029,6 +1044,7 @@
         second: '2-digit',
         hour12: true
       });
+
       const datePartsFormatter = new Intl.DateTimeFormat('es-CO', {
         timeZone: 'America/Bogota',
         weekday: 'long',
@@ -1036,12 +1052,15 @@
         month: 'long',
         year: 'numeric'
       });
+
       const parts = datePartsFormatter.formatToParts(now);
       const getPart = (type) => {
         const found = parts.find(p => p.type === type);
         return found ? found.value : '';
       };
+
       const capitalize = (str) => str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+
       const weekday = capitalize(getPart('weekday'));
       const day = getPart('day');
       const month = capitalize(getPart('month'));
@@ -1051,6 +1070,9 @@
       document.getElementById('bogota-date').textContent = `${weekday} ${day} ${month} ${year}`;
     }
 
+    // =========================================================================
+    // DATOS BASE EXTRAÍDOS DE Precios.xlsx (Hoja OTROS)
+    // =========================================================================
     const evoLevels = [
       { level: 1, fragments: 0, diamonds: 0 },
       { level: 2, fragments: 30, diamonds: 300 },
@@ -1090,126 +1112,203 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && Array.isArray(saved.currencies) && saved.currencies.length === defaultCurrencies.length) {
         currencies = saved.currencies;
-        lastChangeTimestamp = saved.lastChangeTimestamp || null;
+        lastChangeTimestamp = saved.lastChangeTimestamp
+          ? String(saved.lastChangeTimestamp).replace(/\s*\([^)]*\)\s*$/, '').trim()
+          : null;
       }
     } catch (e) {}
 
     const countryPackages = [
       {
-        name: 'COLOMBIA', currencyId: 'COP', currencyLabel: 'COP', isDirectCop: true,
+        name: 'COLOMBIA',
+        currencyId: 'COP',
+        currencyLabel: 'COP',
+        isDirectCop: true,
         diamonds: [
-          { pack: '100 + 10', price: 4200 }, { pack: '310 + 31', price: 12000 },
-          { pack: '520 + 52', price: 19600 }, { pack: '1060 + 106', price: 38600 },
-          { pack: '2180 + 218', price: 76800 }, { pack: '5600 + 560', price: 182400 }
+          { pack: '100 + 10', price: 4200 },
+          { pack: '310 + 31', price: 12000 },
+          { pack: '520 + 52', price: 19600 },
+          { pack: '1060 + 106', price: 38600 },
+          { pack: '2180 + 218', price: 76800 },
+          { pack: '5600 + 560', price: 182400 }
         ],
         memberships: []
       },
       {
-        name: 'REPÚBLICA DOMINICANA', currencyId: 'DOP', currencyLabel: 'DOP', hasDiscount: true,
+        name: 'REPÚBLICA DOMINICANA',
+        currencyId: 'DOP',
+        currencyLabel: 'DOP',
+        hasDiscount: true,
         diamonds: [
-          { pack: '100 + 10', price: 57, discount: 28 }, { pack: '310 + 31', price: 170, discount: 85 },
-          { pack: '520 + 52', price: 283, discount: 141 }, { pack: '1060 + 106', price: 567, discount: 283 },
-          { pack: '2180 + 218', price: 1134, discount: 567 }, { pack: '5600 + 560', price: 2835, discount: 1417 }
+          { pack: '100 + 10', price: 57, discount: 28 },
+          { pack: '310 + 31', price: 170, discount: 85 },
+          { pack: '520 + 52', price: 283, discount: 141 },
+          { pack: '1060 + 106', price: 567, discount: 283 },
+          { pack: '2180 + 218', price: 1134, discount: 567 },
+          { pack: '5600 + 560', price: 2835, discount: 1417 }
         ],
         memberships: []
       },
       {
-        name: 'CHILE', currencyId: 'CLP', currencyLabel: 'CLP',
+        name: 'CHILE',
+        currencyId: 'CLP',
+        currencyLabel: 'CLP',
         diamonds: [
-          { pack: '100 + 10', price: 830 }, { pack: '310 + 31', price: 2490 },
-          { pack: '520 + 52', price: 4316 }, { pack: '1060 + 106', price: 7820 },
-          { pack: '2180 + 218', price: 15520 }, { pack: '5600 + 560', price: 39500 }
+          { pack: '100 + 10', price: 830 },
+          { pack: '310 + 31', price: 2490 },
+          { pack: '520 + 52', price: 4316 },
+          { pack: '1060 + 106', price: 7820 },
+          { pack: '2180 + 218', price: 15520 },
+          { pack: '5600 + 560', price: 39500 }
         ],
         memberships: [
-          { name: 'Básica', price: 570 }, { name: 'Semanal', price: 1565 }, { name: 'Mensual', price: 10200 }
+          { name: 'Básica', price: 570 },
+          { name: 'Semanal', price: 1565 },
+          { name: 'Mensual', price: 10200 }
         ]
       },
       {
-        name: 'COSTA RICA', currencyId: 'CRC', currencyLabel: 'CRC',
+        name: 'COSTA RICA',
+        currencyId: 'CRC',
+        currencyLabel: 'CRC',
         diamonds: [
-          { pack: '100 + 10', price: 630 }, { pack: '310 + 31', price: 1900 },
-          { pack: '520 + 52', price: 3100 }, { pack: '1060 + 106', price: 6200 },
-          { pack: '2180 + 218', price: 12400 }, { pack: '5600 + 560', price: 29600 }
+          { pack: '100 + 10', price: 630 },
+          { pack: '310 + 31', price: 1900 },
+          { pack: '520 + 52', price: 3100 },
+          { pack: '1060 + 106', price: 6200 },
+          { pack: '2180 + 218', price: 12400 },
+          { pack: '5600 + 560', price: 29600 }
         ],
         memberships: [
-          { name: 'Tarjeta PB', price: 1600 }, { name: 'Semanal', price: 1200 }, { name: 'Mensual', price: 6500 }
+          { name: 'Tarjeta PB', price: 1600 },
+          { name: 'Semanal', price: 1200 },
+          { name: 'Mensual', price: 6500 }
         ]
       },
       {
-        name: 'BOLIVIA', currencyId: 'BOB', currencyLabel: 'BOB',
+        name: 'BOLIVIA',
+        currencyId: 'BOB',
+        currencyLabel: 'BOB',
         diamonds: [
-          { pack: '100 + 10', price: 12 }, { pack: '310 + 31', price: 37.2 },
-          { pack: '520 + 52', price: 59.6 }, { pack: '1060 + 106', price: 120.8 },
-          { pack: '2180 + 218', price: 240 }, { pack: '5600 + 560', price: 574.5 }
+          { pack: '100 + 10', price: 12 },
+          { pack: '310 + 31', price: 37.2 },
+          { pack: '520 + 52', price: 59.6 },
+          { pack: '1060 + 106', price: 120.8 },
+          { pack: '2180 + 218', price: 240 },
+          { pack: '5600 + 560', price: 574.5 }
         ],
         memberships: [
-          { name: 'Básica', price: 3.39 }, { name: 'Semanal', price: 14.99 }, { name: 'Mensual', price: 76.6 }
+          { name: 'Básica', price: 3.39 },
+          { name: 'Semanal', price: 14.99 },
+          { name: 'Mensual', price: 76.6 }
         ]
       },
       {
-        name: 'GUATEMALA', currencyId: 'GTQ', currencyLabel: 'GTQ',
+        name: 'GUATEMALA',
+        currencyId: 'GTQ',
+        currencyLabel: 'GTQ',
         diamonds: [
-          { pack: '100 + 10', price: 8 }, { pack: '310 + 31', price: 24 },
-          { pack: '520 + 52', price: 39 }, { pack: '1060 + 106', price: 78 },
-          { pack: '2180 + 218', price: 156 }, { pack: '5600 + 560', price: 388 }
+          { pack: '100 + 10', price: 8 },
+          { pack: '310 + 31', price: 24 },
+          { pack: '520 + 52', price: 39 },
+          { pack: '1060 + 106', price: 78 },
+          { pack: '2180 + 218', price: 156 },
+          { pack: '5600 + 560', price: 388 }
         ],
         memberships: [
-          { name: 'Básica', price: 3.78 }, { name: 'Tarjeta PB', price: 22.99 }, { name: 'Mensual', price: 0 }
+          { name: 'Básica', price: 3.78 },
+          { name: 'Tarjeta PB', price: 22.99 },
+          { name: 'Mensual', price: 0 }
         ]
       },
       {
-        name: 'URUGUAY', currencyId: 'UYU', currencyLabel: 'UYU',
+        name: 'URUGUAY',
+        currencyId: 'UYU',
+        currencyLabel: 'UYU',
         diamonds: [
-          { pack: '100 + 10', price: 45 }, { pack: '310 + 31', price: 129 },
-          { pack: '520 + 52', price: 215 }, { pack: '1060 + 106', price: 429 },
-          { pack: '2180 + 218', price: 859 }, { pack: '5600 + 560', price: 2129 }
+          { pack: '100 + 10', price: 45 },
+          { pack: '310 + 31', price: 129 },
+          { pack: '520 + 52', price: 215 },
+          { pack: '1060 + 106', price: 429 },
+          { pack: '2180 + 218', price: 859 },
+          { pack: '5600 + 560', price: 2129 }
         ],
         memberships: [
-          { name: 'Tarjeta PB', price: 120 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+          { name: 'Tarjeta PB', price: 120 },
+          { name: 'Semanal', price: 0 },
+          { name: 'Mensual', price: 0 }
         ]
       },
       {
-        name: 'MÉXICO', currencyId: 'MXN', currencyLabel: 'MXN',
+        name: 'MÉXICO',
+        currencyId: 'MXN',
+        currencyLabel: 'MXN',
         diamonds: [
-          { pack: '100 + 10', price: 19 }, { pack: '310 + 31', price: 59 },
-          { pack: '520 + 52', price: 99 }, { pack: '1060 + 106', price: 199 },
-          { pack: '2180 + 218', price: 379 }, { pack: '5600 + 560', price: 949 }
+          { pack: '100 + 10', price: 19 },
+          { pack: '310 + 31', price: 59 },
+          { pack: '520 + 52', price: 99 },
+          { pack: '1060 + 106', price: 199 },
+          { pack: '2180 + 218', price: 379 },
+          { pack: '5600 + 560', price: 949 }
         ],
         memberships: [
-          { name: 'Básica', price: 9 }, { name: 'Semanal', price: 39 }, { name: 'Mensual', price: 187 }
+          { name: 'Básica', price: 9 },
+          { name: 'Semanal', price: 39 },
+          { name: 'Mensual', price: 187 }
         ]
       },
       {
-        name: 'NICARAGUA', currencyId: 'NIO', currencyLabel: 'NIO',
+        name: 'NICARAGUA',
+        currencyId: 'NIO',
+        currencyLabel: 'NIO',
         diamonds: [
-          { pack: '100 + 10', price: 36 }, { pack: '310 + 31', price: 108 },
-          { pack: '520 + 52', price: 181 }, { pack: '1060 + 106', price: 364 },
-          { pack: '2180 + 218', price: 730 }, { pack: '5600 + 560', price: 1.827 }
+          { pack: '100 + 10', price: 36 },
+          { pack: '310 + 31', price: 108 },
+          { pack: '520 + 52', price: 181 },
+          { pack: '1060 + 106', price: 364 },
+          { pack: '2180 + 218', price: 730 },
+          { pack: '5600 + 560', price: 1.827 }
         ],
         memberships: [
-          { name: 'Tarjeta PB', price: 110 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+          { name: 'Tarjeta PB', price: 110 },
+          { name: 'Semanal', price: 0 },
+          { name: 'Mensual', price: 0 }
         ]
       },
       {
-        name: 'PARAGUAY', currencyId: 'PYG', currencyLabel: 'PYG',
+        name: 'PARAGUAY',
+        currencyId: 'PYG',
+        currencyLabel: 'PYG',
         diamonds: [
-          { pack: '100 + 10', price: 6899 }, { pack: '310 + 31', price: 20899 },
-          { pack: '520 + 52', price: 34799 }, { pack: '1060 + 106', price: 69599 },
-          { pack: '2180 + 218', price: 139199 }, { pack: '5600 + 560', price: 347999 }
+          { pack: '100 + 10', price: 6899 },
+          { pack: '310 + 31', price: 20899 },
+          { pack: '520 + 52', price: 34799 },
+          { pack: '1060 + 106', price: 69599 },
+          { pack: '2180 + 218', price: 139199 },
+          { pack: '5600 + 560', price: 347999 }
         ],
         memberships: [
-          { name: 'Tarjeta PB', price: 20000 }, { name: 'Semanal', price: 0 }, { name: 'Mensual', price: 0 }
+          { name: 'Tarjeta PB', price: 20000 },
+          { name: 'Semanal', price: 0 },
+          { name: 'Mensual', price: 0 }
         ]
       },
       {
-        name: 'PERÚ', currencyId: 'PEN', currencyLabel: 'PEN',
+        name: 'PERÚ',
+        currencyId: 'PEN',
+        currencyLabel: 'PEN',
         diamonds: [
-          { pack: '100 + 10', price: 3.9 }, { pack: '310 + 31', price: 11.5 },
-          { pack: '520 + 52', price: 19.5 }, { pack: '1060 + 106', price: 38.5 },
-          { pack: '2180 + 218', price: 75.9 }, { pack: '5600 + 560', price: 193 }
+          { pack: '100 + 10', price: 3.9 },
+          { pack: '310 + 31', price: 11.5 },
+          { pack: '520 + 52', price: 19.5 },
+          { pack: '1060 + 106', price: 38.5 },
+          { pack: '2180 + 218', price: 75.9 },
+          { pack: '5600 + 560', price: 193 }
         ],
         memberships: [
-          { name: 'Básica', price: 2 }, { name: 'Semanal', price: 8.5 }, { name: 'Mensual', price: 48.5 }
+          { name: 'Básica', price: 2 },
+          { name: 'Semanal', price: 8.5 },
+          { name: 'Mensual', price: 48.5 }
         ]
       }
     ];
@@ -1227,20 +1326,29 @@
 
     function computeStatus(rate, prevRate) {
       const dif = Math.round((rate - prevRate) * 100) / 100;
-      if (dif > 0) return { text: `▲ +${dif}`, cls: 'status-up' };
-      if (dif < 0) return { text: `▼ ${dif}`, cls: 'status-down' };
-      return { text: '— 0', cls: 'status-flat' };
+      if (dif > 0) {
+        return { text: `▲ +${dif}`, cls: 'status-up' };
+      } else if (dif < 0) {
+        return { text: `▼ ${dif}`, cls: 'status-down' };
+      } else {
+        return { text: '— 0', cls: 'status-flat' };
+      }
     }
+
+    const REFRESH_INTERVAL_SEC = 15;
+    let countdownSec = REFRESH_INTERVAL_SEC;
 
     function updateLastUpdatedBadge(customMsg) {
       const el = document.getElementById('last-updated-label');
+      if (!el) return;
       if (customMsg) {
-        el.textContent = customMsg;
-      } else if (lastChangeTimestamp) {
-        el.textContent = `Actualizado: ${lastChangeTimestamp}`;
-      } else {
-        el.textContent = 'Actualizado: Esperando variación real del mercado';
+        el.textContent = `${customMsg} • Próxima: ${countdownSec}s`;
+        return;
       }
+      const baseText = lastChangeTimestamp
+        ? `Actualizado: ${lastChangeTimestamp}`
+        : 'Actualizado: 30/11/2026, 10:51:54 p. m.';
+      el.textContent = `${baseText} • Próxima: ${countdownSec}s`;
     }
 
     function initEvolutivas() {
@@ -1365,13 +1473,17 @@
         const changedCodes = [];
 
         const updatedCurrencies = currencies.map(item => {
-          if (item.code === 'COP') return item;
+          if (item.code === 'COP') {
+            return item;
+          }
 
           const upperCode = item.code.toUpperCase();
           const lowerCode = item.code.toLowerCase();
           const copPerUnitRaw = ratesFromCop[upperCode];
 
-          if (!copPerUnitRaw || copPerUnitRaw <= 0) return item;
+          if (!copPerUnitRaw || copPerUnitRaw <= 0) {
+            return item;
+          }
 
           const realTodayToCop = Math.round((1 / copPerUnitRaw) * 100) / 100;
 
@@ -1417,8 +1529,7 @@
             hour12: true
           }).format(new Date());
 
-          const summary = changedCodes.length > 0 ? ` (${changedCodes.join(', ')})` : '';
-          lastChangeTimestamp = `${bogotaNowStr}${summary}`;
+          lastChangeTimestamp = bogotaNowStr;
 
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1429,7 +1540,6 @@
 
           renderCurrencies(changedMap);
           renderCountries(document.getElementById('country-search').value);
-          updateLastUpdatedBadge();
         }
       } catch (err) {
       } finally {
@@ -1451,16 +1561,40 @@
 
         let diamondHeaders = '';
         if (cp.isDirectCop) {
-          diamondHeaders = `<tr><th>Diamantes</th><th>Precio (COP)</th></tr>`;
+          diamondHeaders = `
+            <tr>
+              <th>Diamantes</th>
+              <th>Precio (COP)</th>
+            </tr>
+          `;
         } else if (cp.hasDiscount) {
-          diamondHeaders = `<tr><th>Diamantes</th><th>${cp.currencyLabel}</th><th>COP</th><th>Desc.</th><th>COP</th></tr>`;
+          diamondHeaders = `
+            <tr>
+              <th>Diamantes</th>
+              <th>${cp.currencyLabel}</th>
+              <th>COP</th>
+              <th>Desc.</th>
+              <th>COP</th>
+            </tr>
+          `;
         } else {
-          diamondHeaders = `<tr><th>Diamantes</th><th>${cp.currencyLabel}</th><th>COP</th></tr>`;
+          diamondHeaders = `
+            <tr>
+              <th>Diamantes</th>
+              <th>${cp.currencyLabel}</th>
+              <th>COP</th>
+            </tr>
+          `;
         }
 
         const diamondRows = cp.diamonds.map(d => {
           if (cp.isDirectCop) {
-            return `<tr><td><strong>${d.pack}</strong> 💎</td><td class="cop-cell">${formatNum(d.price, 2)}</td></tr>`;
+            return `
+              <tr>
+                <td><strong>${d.pack}</strong> 💎</td>
+                <td class="cop-cell">${formatNum(d.price, 2)}</td>
+              </tr>
+            `;
           } else if (cp.hasDiscount) {
             const copNormal = d.price * rate;
             const copDesc = d.discount * rate;
@@ -1565,8 +1699,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       updateBogotaClock();
-      setInterval(updateBogotaClock, 1000);
-
       initEvolutivas();
       renderCurrencies();
       renderCountries();
@@ -1574,20 +1706,37 @@
 
       checkRealMarketRates();
 
+      setInterval(() => {
+        if (document.hidden) return;
+        updateBogotaClock();
+        countdownSec -= 1;
+        if (countdownSec <= 0) {
+          countdownSec = REFRESH_INTERVAL_SEC;
+          checkRealMarketRates();
+        }
+        updateLastUpdatedBadge();
+      }, 1000);
+
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
-          checkRealMarketRates();
+          updateBogotaClock();
+          updateLastUpdatedBadge();
         }
       });
 
-      window.addEventListener('focus', checkRealMarketRates);
-      window.addEventListener('online', checkRealMarketRates);
+      window.addEventListener('online', () => {
+        countdownSec = REFRESH_INTERVAL_SEC;
+        checkRealMarketRates();
+        updateLastUpdatedBadge();
+      });
 
+      let searchTimer = null;
       document.getElementById('country-search').addEventListener('input', (e) => {
-        renderCountries(e.target.value);
+        clearTimeout(searchTimer);
+        const val = e.target.value;
+        searchTimer = setTimeout(() => renderCountries(val), 90);
       });
     });
   </script>
 </body>
 </html>
- 
