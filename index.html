@@ -988,8 +988,13 @@
           <span class="badge-num">2</span>
           <span>Valor de Divisas a COP y Estatus Automático</span>
         </div>
-        <div class="last-updated-badge" id="last-updated-label">
-          Actualizado: Sin cambios nuevos aún (Valores base del mercado)
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto;">
+          <div class="last-updated-badge" id="last-updated-label">
+            Actualizado: 30/11/2026, 10:51:54 p. m.
+          </div>
+          <div class="last-updated-badge" id="countdown-badge">
+            Próxima: 15s
+          </div>
         </div>
       </div>
 
@@ -1338,17 +1343,34 @@
     const REFRESH_INTERVAL_SEC = 15;
     let countdownSec = REFRESH_INTERVAL_SEC;
 
+    function formatBogotaFullDateTime(dateObj = new Date()) {
+      return new Intl.DateTimeFormat('es-CO', {
+        timeZone: 'America/Bogota',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      }).format(dateObj);
+    }
+
     function updateLastUpdatedBadge(customMsg) {
       const el = document.getElementById('last-updated-label');
+      const cdEl = document.getElementById('countdown-badge');
+      if (cdEl) {
+        cdEl.textContent = `Próxima: ${countdownSec}s`;
+      }
       if (!el) return;
       if (customMsg) {
-        el.textContent = `${customMsg} • Próxima: ${countdownSec}s`;
+        el.textContent = customMsg;
         return;
       }
       const baseText = lastChangeTimestamp
         ? `Actualizado: ${lastChangeTimestamp}`
         : 'Actualizado: 30/11/2026, 10:51:54 p. m.';
-      el.textContent = `${baseText} • Próxima: ${countdownSec}s`;
+      el.textContent = baseText;
     }
 
     function initEvolutivas() {
@@ -1518,16 +1540,7 @@
         if (hasAnyChange) {
           currencies = updatedCurrencies;
 
-          const bogotaNowStr = new Intl.DateTimeFormat('es-CO', {
-            timeZone: 'America/Bogota',
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: true
-          }).format(new Date());
+          const bogotaNowStr = formatBogotaFullDateTime(new Date());
 
           lastChangeTimestamp = bogotaNowStr;
 
