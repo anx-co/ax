@@ -1,5 +1,253 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Cargo Track Monitor</title><style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');:root{font-family:Manrope,sans-serif;color:#14201d;background:#edf1ed}*{box-sizing:border-box}body{margin:0;background:#edf1ed}.app{max-width:1580px;margin:auto;padding:0 34px 28px}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d4ddd7}.brand{display:flex;gap:12px;align-items:center}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0c755d;color:#d7f55d;font-size:21px}.brand small,.kicker,.eyebrow,.label,.mono{font-family:'DM Mono',monospace;letter-spacing:.08em}.brand small{color:#0c755d;font-size:11px}.brand b{display:block;font-size:17px}.note{color:#60716b;font-size:12px}.intro{display:flex;justify-content:space-between;align-items:end;padding:60px 2px 36px}.kicker{color:#0c755d;font-size:11px}.intro h1{font-size:clamp(32px,5vw,63px);line-height:1.05;letter-spacing:-.07em;margin:14px 0 0}.intro h1 em{color:#0c755d;font-style:normal}.intro p{max-width:550px;color:#60716b;font-size:14px;line-height:1.65}.live{background:#dff3c0;color:#25513d;border-radius:100px;padding:10px 15px;font:11px 'DM Mono',monospace}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d0f22a;margin-right:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#fff;border:1px solid #d8e1db;border-top:4px solid #0c755d;border-radius:18px;padding:23px 24px 18px;box-shadow:0 12px 30px #243e2b0b;min-height:600px}.panel.blue{border-top-color:#416a9f}.top,.status,.listhead,.title,.footer{display:flex;align-items:center;justify-content:space-between}.top{margin-bottom:27px}.eyebrow{color:#719086;font-size:10px}.refresh{border:1px solid #d8e1db;background:white;border-radius:7px;padding:7px 10px;color:#49645b;cursor:pointer}.heading{display:flex;gap:13px;align-items:center}.icon{width:42px;height:42px;border-radius:10px;background:#e8f5dc;display:grid;place-items:center;color:#0c755d;font-size:20px}.blue .icon{background:#e8eef8;color:#416a9f}.label{display:block;color:#80918b;text-transform:uppercase;font-size:9px;margin-bottom:5px}.heading h2{font:500 clamp(16px,2vw,22px) 'DM Mono',monospace;letter-spacing:-.08em;margin:0}.status{margin:25px 0 19px;padding:12px 0 14px;border-top:1px solid #e8eee9;border-bottom:1px solid #e8eee9}.status strong{font-size:12px}.badge{color:#326850;background:#eff8e8;border-radius:100px;padding:6px 9px;font-size:10px}.events{margin-top:2px}.listhead{color:#72847b;font-size:11px;font-weight:600;margin-bottom:12px}.event{display:flex;gap:11px;padding:9px 10px 15px 2px}.event.latest{background:#f5faef;border-radius:10px;padding-left:8px;margin-left:-6px;margin-right:-6px}.rail{width:23px;display:flex;flex-direction:column;align-items:center}.eventdot{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#e7eee9;color:#719086;z-index:1}.latest .eventdot{background:#0c755d;color:#d7f55d}.line{width:1px;flex:1;background:#dfe8e1}.body{flex:1;min-width:0}.meta{color:#7e9187;font:10px 'DM Mono',monospace}.title{gap:8px;align-items:start}.title h3{font-size:14px;margin:5px 0 0}.code{font:11px 'DM Mono',monospace;background:#e9f0e9;padding:3px 6px;border-radius:4px}.desc{color:#65786f;font-size:11px;line-height:1.35;margin:5px 0}.loc{color:#4f7565;font-size:10px;margin-bottom:5px}.date{color:#a0afa8;font:9px 'DM Mono',monospace}.empty{text-align:center;color:#81938a;padding:100px 15px}.error{background:#fff4ef;border:1px solid #f0d8ca;color:#914e35;border-radius:9px;padding:14px;font-size:12px}.footer{border-top:1px solid #e8eee9;margin-top:13px;padding-top:13px;color:#8a9b93;font-size:9px}.bottom{display:flex;justify-content:space-between;color:#81928a;font-size:10px;padding-top:25px}@media(max-width:900px){.app{padding:0 18px 22px}.intro{padding:42px 0 28px}.grid{grid-template-columns:1fr}.panel{min-height:0}}@media(max-width:560px){.header{height:70px}.note{display:none}.intro{display:block}.intro h1{font-size:38px}.live{display:inline-block;margin-top:12px}.panel{padding:18px 15px 15px}.bottom{display:block;line-height:1.6}}
-</style></head><body><main class="app"><header class="header"><div class="brand"><div class="mark">↗</div><div><small>X-CARGO</small><b>Track Monitor</b></div></div><div class="note">〽 Seguimiento automático cada 3 minutos</div></header><section class="intro"><div><div class="kicker">CENTRO DE OPERACIONES · COLOMBIA</div><h1>El estado de tus envíos,<br><em>sin perder de vista nada.</em></h1><p>Consulta el historial de cada guía en paralelo. La información se actualiza desde X-Cargo y se conserva visible en un solo lugar.</p></div><div class="live"><span class="dot"></span>Datos en vivo</div></section><div id="grid" class="grid"></div><footer class="bottom"><span>Fuente: X-Cargo · Datos de seguimiento de tus guías</span><span>Actualización automática cada 3 minutos.</span></footer></main><script>
-const TRACKINGS=['2678133804438656','2611305867185080'];const PUBLIC_TOKEN='eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiNmZjYTE3Y2FjZjZlOGUxMzBlN2UzNDM0MmNiMTIwMWI5NDBmOGZlMmE2ZDJkMzU0ODUzNmQ1YjBjMWM2YjhhZTcyYzQwMmUxMmFjZjNiMGIiLCJpYXQiOjE3NzY3MjkxMTIuNDM0NTA1LCJuYmYiOjE3NzY3MjkxMTIuNDM0NTA3LCJleHAiOjE4MDgyNjUxMTIuNDI5MjY0LCJzdWIiOiIxMTg4MTUiLCJzY29wZXMiOltdfQ.KWxdG_fAQ6AERCIrbYuhtnRxVvAw-0n2XuBJqaObbjwopciDcNoKBP0VEX0jGf79F1DgYyXF3QUmV0b6RV1YEGHalkyZmoCSw-Ecg9NVH_HISIig-FNllU3uDpqLdtaDWUrUCNNo8uiym83M4v_N4KnVI8cUdU02oBGbxSLS36R8WNN0jVVSRRXTBd6p1KbcCUWwCuhWWh8YtLfG4nw5h_3nsFZIveTnV_qUNZABYywHfBsQCc9Ve_nZQkS-cf184lmGX-VIZiG88TVM_E2IPWt6im0R0Bbq6bPNqI8LaKoBRYPg5QnipsuPLgWnbitNF2G_LHeLUWj0d3Q40SyrQjYoAwlF8BDtPg9lovbateWr0sO0efj2YbYdZ0VgfjcMhWNv14fJJqGDULozPBtaAC6tx-q521zH9hMsyscuv3r4NdVjgztwITE9z0LQ9KwKI0sHmQVg15p6swX8RfoNOemaAiKm7iN_L2DHBX5qQzrG7gPN4uJ6INZN2LgaX0aSQk-Pf3t0Sqsri1sQ7zyfGv7UqzT-r4mEHXMQpUUVKky461phzxTh3TAO5MiIsiMDryHOZqcNNBNLgYbwC407ctsVc6p8IL8MQG6O0sBdT_e1RPa8o3XUKujqWcvD7dcpOmk59lOUyRjoWPLisMP9cKOAClKR8qjKElSzgTNJSzQ';const API='https://api.bigsmart.mx/api/order-logs/';const FALLBACK={"2678133804438656":{"trackingNumber":"2678133804438656","orderStatus":"Aceptación de envío","destination":"Orito, Putumayo","events":[{"id":2054165144,"createdAt":"2026-12-07 17:54:09","code":199,"codeType":"line_haul","activity":"Aceptación de envío","description":"Envío recibido en estación por primera vez","location":"Barrios Unidos, Cundinamarca"},{"id":2018640605,"createdAt":"2026-11-25 03:18:22","code":101,"codeType":"line_haul","activity":"Creación del número de órden","description":"En este momento el sistema asigna Tracking Number","location":"Barrios Unidos, Cundinamarca"}],"fetchedAt":"2026-12-10T19:53:03.640Z"},"2611305867185080":{"trackingNumber":"2611305867185080","orderStatus":"Creación del numero de orden","destination":"Orito, Putumayo","events":[{"id":2058305169,"createdAt":"2026-12-09 20:05:14","code":101,"codeType":"line_haul","activity":"Creación del numero de orden","description":"En este momento el sistema asigna Tracking Number","location":"Barrios Unidos, Cundinamarca"}],"fetchedAt":"2026-12-10T19:53:10.178Z"}};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));const date=v=>v?new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'medium'}).format(new Date(String(v).replace(' ','T'))):'Sin fecha';const time=v=>v?new Intl.DateTimeFormat('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(String(v).replace(' ','T'))):'--:--';function panel(code,i,state){const d=state.data||FALLBACK[code],events=d?.events||[];return `<section class="panel ${i?'blue':''}"><div class="top"><span class="eyebrow"><span class="dot" style="background:#4fc994;width:6px;height:6px"></span>MONITOR ACTIVO</span><button class="refresh" onclick="load('${code}')">↻ Actualizar</button></div><div class="heading"><div class="icon">▣</div><div><span class="label">Código de rastreo</span><h2>${code}</h2></div></div><div class="status"><div><span class="label">Destino</span><strong>⌖ ${esc(d?.destination||'Pendiente de consulta')}</strong></div><span class="badge">● ${esc(d?.orderStatus||'Sin estado')}</span></div>${state.error?`<div class="error">${esc(state.error)}<br><button class="refresh" onclick="load('${code}')">Reintentar</button></div>`:events.length?`<div class="events"><div class="listhead"><span>Historial de eventos</span><span>${events.length} movimientos</span></div>${events.map((e,n)=>`<article class="event ${n?'':'latest'}"><div class="rail"><div class="eventdot">${n?'✓':'↗'}</div>${n<events.length-1?'<div class="line"></div>':''}</div><div class="body"><div class="meta">${time(e.createdAt)} ${n?'':' · ÚLTIMO MOVIMIENTO'}</div><div class="title"><h3>${esc(e.activity||'Evento de seguimiento')}</h3><span class="code">${esc(e.code||'—')}</span></div><div class="desc">${esc(e.description||'Sin descripción adicional.')}</div><div class="loc">⌖ ${esc(e.location||'Ubicación no informada')}</div><div class="date">${date(e.createdAt)} · ${esc(e.codeType||'line_haul')}</div></div></article>`).join('')}</div>`:`<div class="empty">Consultando la información de X-Cargo…</div>`}<div class="footer"><span>Última consulta: ${d?.fetchedAt?date(d.fetchedAt):'pendiente'}</span><span>Próxima actualización: 3 min</span></div></section>`};const state={};function render(){document.getElementById('grid').innerHTML=TRACKINGS.map((c,i)=>panel(c,i,state[c]||{loading:true})).join('')}async function load(code){state[code]={...(state[code]||{}),loading:true,error:null};render();try{let r=await fetch('/api/track/'+code,{cache:'no-store'}).catch(()=>null);if(!r||!r.ok){r=await fetch(API+code+'?populate=true&language=es',{headers:{Authorization:'Bearer '+PUBLIC_TOKEN,Accept:'application/json'},cache:'no-store'})}if(!r.ok)throw new Error('X-Cargo no autorizó la consulta');const raw=await r.json();const root=raw?.data&&!Array.isArray(raw.data)?raw.data:raw;const rows=Array.isArray(raw?.data)?raw.data:[];const events=rows.filter(x=>x.status_code).map(x=>({id:x.id,createdAt:x.created_at,code:x.status_code.code,codeType:x.status_code.code_type,activity:x.status_code.activity,description:x.status_code.description,location:[x.location?.municipality,x.location?.state].filter(Boolean).join(', ')||[root?.customer_municipality,root?.customer_state].filter(Boolean).join(', ')})).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));state[code]={data:{trackingNumber:code,orderStatus:events[0]?.activity||null,destination:[root?.customer_municipality,root?.customer_state].filter(Boolean).join(', '),events,fetchedAt:new Date().toISOString()},loading:false}}catch(e){state[code]={data:FALLBACK[code],loading:false,error:e.message+' · mostrando último dato disponible'}}render()}render();TRACKINGS.forEach(load);setInterval(()=>TRACKINGS.forEach(load),180000);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio</title>
+  <style>
+    :root {
+      --bg-color: #050507;
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-border: rgba(255, 255, 255, 0.14);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+      --text-main: #f4f4f6;
+      --text-muted: #8a8a93;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Canvas de fondo para los puntos blancos difuminados en movimiento */
+    #dots-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Hora colombiana arriba centrado en horizontal */
+    .clock-top {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7px 16px;
+      border-radius: 99px;
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* Versión de la página en el lado contrario (abajo centro) */
+    .version-bottom {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      opacity: 0.75;
+      z-index: 10;
+    }
+
+    /* Contenedor vertical de botones */
+    .menu-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 90%;
+      max-width: 300px;
+      z-index: 5;
+    }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 14px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    /* Animación al pasar el mouse (hover) */
+    .btn:hover {
+      background: var(--btn-hover);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 25px -8px rgba(255, 255, 255, 0.16);
+    }
+
+    /* Animación de toque / clic (active) */
+    .btn:active {
+      transform: translateY(1px) scale(0.95);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+      transition-duration: 0.08s;
+    }
+
+    /* Onda de expansión al hacer clic/toque */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleEffect 0.55s ease-out;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    @keyframes rippleEffect {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="dots-canvas"></canvas>
+
+  <!-- Hora colombiana arriba centro en horizontal -->
+  <div class="clock-top" id="colombia-clock" title="Hora Colombia (UTC-5)">--:--:--</div>
+
+  <!-- Botones en columna -->
+  <main class="menu-container">
+    <a href="1.html" class="btn">Diamantes</a>
+    <a href="2.html" class="btn">Pedidos</a>
+    <a href="https://udeki.duckdns.org/" class="btn">Plataforma</a>
+    <a href="https://udeki.duckdns.org/index1.html" class="btn">Notas</a>
+  </main>
+
+  <!-- Versión en el lado opuesto (abajo centro) -->
+  <footer class="version-bottom">v1.0.0</footer>
+
+  <script>
+    // 1. Reloj en tiempo real para zona horaria de Colombia (America/Bogota)
+    function actualizarHoraColombia() {
+      const ahora = new Date();
+      const opciones = {
+        timeZone: 'America/Bogota',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      document.getElementById('colombia-clock').textContent =
+        new Intl.DateTimeFormat('es-CO', opciones).format(ahora);
+    }
+
+    actualizarHoraColombia();
+    setInterval(actualizarHoraColombia, 1000);
+
+    // 2. Puntos blancos difuminados en movimiento continuo
+    const canvas = document.getElementById('dots-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(45, Math.floor((width * height) / 22000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 14 + 6,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.14 + 0.04
+      }));
+    }
+
+    function animateDots() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Rebote suave / envoltura en bordes
+        if (p.x < -p.radius) p.x = width + p.radius;
+        if (p.x > width + p.radius) p.x = -p.radius;
+        if (p.y < -p.radius) p.y = height + p.radius;
+        if (p.y > height + p.radius) p.y = -p.radius;
+
+        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
+        gradient.addColorStop(0.4, `rgba(255, 255, 255, ${p.alpha * 0.45})`);
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateDots);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animateDots();
+
+    // 3. Efecto visual de onda (ripple) al tocar o hacer clic en cada botón
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('pointerdown', function (e) {
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+        this.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+  </script>
+</body>
+</html>
