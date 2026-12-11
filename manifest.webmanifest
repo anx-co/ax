@@ -1,0 +1,16 @@
+{
+  "name": "X-Cargo Track Monitor",
+  "short_name": "X-Cargo Track",
+  "description": "Monitor de códigos de rastreo X-Cargo",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#edf1ed",
+  "theme_color": "#0c755d",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

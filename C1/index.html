@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Free Fire Priceboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Free Fire Priceboard inicio">
+        <span class="brand-mark">FF</span>
+        <span><strong>PRICEBOARD</strong><small>FREE FIRE ECONOMY</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="sync-status" id="syncStatus"><i></i> Datos locales</span>
+        <button class="ghost-button" id="refreshButton" type="button">↻ Actualizar hoja</button>
+      </div>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">COMPARADOR MULTIPAÍS</p>
+        <h1>El precio de tus<br><em>diamantes.</em></h1>
+        <p class="hero-text">Consulta paquetes, membresías y su valor equivalente en Colombia. Encuentra dónde rinde más tu recarga.</p>
+        <div class="hero-meta"><span class="pulse"></span><span id="lastUpdated">Cargado desde la hoja compartida</span></div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="diamond diamond-large">◆</div>
+        <div class="diamond diamond-small">◆</div>
+        <span class="orbit-line orbit-a"></span><span class="orbit-line orbit-b"></span>
+        <span class="orbit-label label-top">RECARGA GLOBAL</span><span class="orbit-label label-bottom">DATOS EN COP</span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Resumen">
+      <article class="stat-card"><span class="stat-icon">◈</span><div><b id="countryCount">11</b><small>países comparados</small></div></article>
+      <article class="stat-card"><span class="stat-icon orange">◆</span><div><b id="packageCount">6</b><small>paquetes de diamantes</small></div></article>
+      <article class="stat-card"><span class="stat-icon green">↗</span><div><b id="bestPrice">—</b><small>mejor precio / 100 diamantes</small></div></article>
+      <article class="stat-card"><span class="stat-icon purple">◎</span><div><b id="fragmentCount">8</b><small>niveles de evolutivas</small></div></article>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros">
+      <div class="section-heading"><p class="eyebrow">EXPLORAR PRECIOS</p><h2>Todos los valores</h2></div>
+      <div class="controls">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar país o moneda..." autocomplete="off"></label>
+        <label class="select-wrap"><span>Ordenar</span><select id="sortSelect"><option value="country">País A–Z</option><option value="value">Precio menor</option><option value="diamonds">Más diamantes</option></select></label>
+      </div>
+    </section>
+
+    <section class="data-section" id="fragmentsSection" aria-labelledby="fragmentsTitle">
+      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 01</p><h2 id="fragmentsTitle">Fragmentos por nivel</h2><p>Recursos necesarios para mejorar cada evolutiva según el nivel.</p></div><span class="section-chip">EVOLUTIVAS</span></div>
+      <div id="fragmentsTable" class="table-card" aria-live="polite"></div>
+    </section>
+
+    <section class="data-section" id="currencySection" aria-labelledby="currencyTitle">
+      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 02</p><h2 id="currencyTitle">Valor de las monedas</h2><p>Escribe una cantidad en la moneda local y mira su conversión real a pesos colombianos.</p></div><span class="section-chip">MONEDAS → COP</span></div>
+      <div id="currencyTable" class="table-card" aria-live="polite"></div>
+    </section>
+
+    <section class="data-section" id="tableSectionWrap" aria-labelledby="diamondTitle">
+      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 03</p><h2 id="diamondTitle">Paquetes de diamantes</h2><p>Solo se muestran países que tienen ventas de diamantes en la hoja.</p></div><span class="section-chip">VENTAS REALES</span></div>
+      <div id="packageRanking" class="package-ranking" aria-live="polite"></div>
+      <div class="country-selector-heading"><span>Selecciona uno o varios países para abrir sus paquetes</span><button id="closeCountries" class="mini-button" type="button">Cerrar todos</button></div>
+      <div id="countryPackages" class="country-packages" aria-live="polite"></div>
+    </section>
+
+    <section class="insight-grid">
+      <article class="insight-card highlight"><div><p class="eyebrow">MEJOR RENDIMIENTO</p><h3 id="bestDealTitle">—</h3><p id="bestDealText">—</p></div><div class="deal-badge">TOP<br><strong>01</strong></div></article>
+      <article class="insight-card"><p class="eyebrow">FUENTE DE DATOS</p><h3>Hoja compartida</h3><p>Los valores se leen de la hoja de Google Sheets proporcionada. La conversión a COP es la referencia de la hoja y puede cambiar.</p><a class="source-link" href="https://docs.google.com/spreadsheets/d/1idyuMh27cnfYdGKsUycws2xXsdrbjdZ4gE_kmOau6Cg/edit?usp=sharing" target="_blank" rel="noreferrer">Abrir hoja original ↗</a></article>
+    </section>
+
+    <footer><span>FREE FIRE PRICEBOARD</span><span>Solo informativo · No afiliado a Garena</span><span id="footerYear"></span></footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
