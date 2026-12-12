@@ -20,6 +20,7 @@ let currencyRates = [
   ['EE UU','🇺🇸',3540.39,'▲ +51.57'],['Europa','🇪🇺',3819.9,'▲ +15.4'],['China','🇨🇳',530.1,'▲ +7.39'],['Japón','🇯🇵',21.96,'▲ +0.3'],['Sur Korea','🇰🇷',2.67,'▲ +0.02'],['RD','🇩🇴',57.31,'▲ +0.72'],['Chile','🇨🇱',3.39,'▼ -0.01'],['Costa Rica','🇨🇷',8,'▲ +0.38'],['Salvador','🇸🇻',405.11,'▲ +16.24'],['Bolivia','🇧🇴',293.88,'▲ +5.67'],['Guatemala','🇬🇹',463.27,'▲ +7.06'],['México','🇲🇽',177.09,'▲ +0.64'],['Nicaragua','🇳🇮',96.36,'▲ +4.52'],['Paraguay','🇵🇾',.57,'▲ +0.02'],['Perú','🇵🇪',1010.25,'▲ +1.43'],['Uruguay','🇺🇾',85.78,'▲ +1.35'],['Colombia','🇨🇴',1,'▲ +0.03']
 ];
 const packageLabels = ['100 + 10','310 + 31','520 + 52','1060 + 106','2180 + 218','5600 + 560'];
+let paypalDiscounts = [[28,1604.68],[85,4871.35],[141,8080.71],[283,16218.73],[567,32494.77],[1417,81208.27]];
 const money = (value, currency) => `${new Intl.NumberFormat('es-CO',{maximumFractionDigits:2}).format(value)} <span class="currency">${currency}</span>`;
 const copValue = (country, value) => country.name === 'Colombia' ? value : value * copRates[country.name];
 const compact = value => new Intl.NumberFormat('es-CO',{notation:'compact',maximumFractionDigits:1}).format(value);
@@ -63,6 +64,7 @@ function syncFromSheet(csv){
     const mCol=membershipColumns[country.name], mStart=membershipRows[country.name];
     if(mCol && rows[mStart]) country.memberships=Array.from({length:3},(_,i)=>[rows[mStart+i]?.[mCol] || '', number(rows[mStart+i]?.[mCol+1])]).filter(item=>item[0]);
   });
+  paypalDiscounts=Array.from({length:6},(_,i)=>[number(rows[2+i]?.[9]),number(rows[2+i]?.[10])]);
   for(let i=20;i<rows.length;i++){
     const name=rows[i]?.[1], rate=number(rows[i]?.[0]);
     const aliases={'RD':'República Dominicana','CHILE':'Chile','COSTA RICA':'Costa Rica','BOLIVIA':'Bolivia','GUATEMALA':'Guatemala','MEXICO':'México','NICARAGUA':'Nicaragua','PARAGUAY':'Paraguay','PERU':'Perú','URUGUAY':'Uruguay','COLOMBIA':'Colombia'};
@@ -74,7 +76,7 @@ function syncFromSheet(csv){
     const flag={'EE UU':'🇺🇸','EUROPA':'🇪🇺','CHINA':'🇨🇳','JAPON':'🇯🇵','SUR KOREA':'🇰🇷','RD':'🇩🇴','CHILE':'🇨🇱','COSTA RICA':'🇨🇷','SALVADOR':'🇸🇻','BOLIVIA':'🇧🇴','GUATEMALA':'🇬🇹','MEXICO':'🇲🇽','NICARAGUA':'🇳🇮','PARAGUAY':'🇵🇾','PERU':'🇵🇪','URUGUAY':'🇺🇾','COLOMBIA':'🇨🇴'}[row[1]] || '🌐';
     return [displayNames[row[1]] || row[1],flag,number(row[0]),rawStatus];
   });
-  const fingerprint=JSON.stringify({countries,copRates});
+  const fingerprint=JSON.stringify({countries,copRates,paypalDiscounts});
   if(fingerprint!==lastFingerprint){lastFingerprint=fingerprint; render(); return true}
   return false;
 }
@@ -150,7 +152,8 @@ function renderCountryPackages(rows){
   $('packageRanking').innerHTML=packageRankings();
   $('countryPackages').innerHTML=rows.map(country=>{
     const open=state.openCountries.has(country.name);
-    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles</small></span></span><span class="toggle-price">Desde ${money(copValue(country,country.packages[0]),'COP')} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>Equivalente en COP</th></tr></thead><tbody>${country.packages.map((price,index)=>`<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop">${money(copValue(country,price),'COP')}</td></tr>`).join('')}</tbody></table></div></div></article>`;
+    const paypal=country.name==='República Dominicana';
+    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles${paypal?' · PayPal cada 2 meses':''}</small></span></span><span class="toggle-price">Desde ${money(copValue(country,country.packages[0]),'COP')} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>Equivalente en COP</th>${paypal?'<th class="paypal-head">PayPal · cada 2 meses</th>':''}</tr></thead><tbody>${country.packages.map((price,index)=>{const discount=paypalDiscounts[index]||[0,0];return `<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop">${money(copValue(country,price),'COP')}</td>${paypal?`<td class="paypal-cell"><strong>Descuento</strong><span>${money(discount[0],'DOP')}</span><b>${money(discount[1],'COP')}</b></td>`:''}</tr>`}).join('')}</tbody></table></div></div></article>`;
   }).join('') || '<div class="empty">No hay países con ventas registradas para esta búsqueda.</div>';
   $('countryPackages').querySelectorAll('.country-toggle').forEach(button=>button.addEventListener('click',()=>{
     const name=button.dataset.country;
@@ -172,10 +175,10 @@ function render(){
   renderFragments();
   renderCurrencies();
   renderCountryPackages(rows);
-  const best = countries.map(c=>({c,unit:copValue(c,c.packages[0])/c.diamonds[0]})).sort((a,b)=>a.unit-b.unit)[0];
-  $('bestPrice').textContent = `${Math.round(best.unit)} COP`;
+  const best = countries.map(c=>({c,unit:copValue(c,c.packages[0])/c.diamonds[0]*100})).sort((a,b)=>a.unit-b.unit)[0];
+  $('bestPrice').textContent = `${Math.round(best.unit).toLocaleString('es-CO')} COP`;
   $('bestDealTitle').textContent = `${best.c.name} rinde más`;
-  $('bestDealText').textContent = `El paquete base queda en aproximadamente ${Math.round(best.unit)} COP por diamante incluido, según la conversión de la hoja.`;
+  $('bestDealText').textContent = `El paquete base equivale a aproximadamente ${Math.round(best.unit).toLocaleString('es-CO')} COP por cada 100 diamantes, según la conversión de la hoja.`;
   $('countryCount').textContent = countries.length;
   $('packageCount').textContent = packageLabels.length;
   $('fragmentCount').textContent = '8';
