@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#0c755d">
   <title>Free Fire Priceboard</title>
-		<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/anx-co/udeki/main/favicon.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/anx-co/udeki/main/favicon.png">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/anx-co/udeki/main/favicon.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/anx-co/udeki/main/favicon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,21 +66,25 @@
       </div>
     </section>
 
-    <section class="data-section" id="fragmentsSection" aria-labelledby="fragmentsTitle">
-      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 01</p><h2 id="fragmentsTitle">Fragmentos por nivel</h2><p>Recursos necesarios para mejorar cada evolutiva según el nivel.</p></div><span class="section-chip">EVOLUTIVAS</span></div>
-      <div id="fragmentsTable" class="table-card" aria-live="polite"></div>
+    <section class="data-section" id="tableSectionWrap" aria-labelledby="diamondTitle">
+      <div class="data-section-heading package-heading"><div><p class="eyebrow">SECCIÓN 01</p><h2 id="diamondTitle">Paquetes de diamantes</h2><p>Solo se muestran países que tienen ventas de diamantes en la hoja.</p></div><div class="payment-tools" aria-label="Aplicar comisión de conversión"><span class="payment-tools-label">Mostrar conversión con:</span><div class="payment-buttons" role="group" aria-label="Método de pago"><button class="payment-button is-active" type="button" data-payment-mode="none" aria-pressed="true">Base</button><button class="payment-button paypal-button" type="button" data-payment-mode="paypal" aria-pressed="false">PayPal <small>+5,2032%</small></button><button class="payment-button visa-button" type="button" data-payment-mode="visa" aria-pressed="false">VISA <small>+2,5%</small></button></div><small class="payment-note">PayPal: 1 COP = 0,0166 DOP · comisión calculada con 8.072 → 8.492 COP. VISA: 2.490 → 2.552,25 CLP.</small></div></div>
+      <div class="country-selector-heading"><span>Selecciona uno o varios países para abrir sus paquetes</span><button id="closeCountries" class="mini-button" type="button">Cerrar todos</button></div>
+      <div id="countryPackages" class="country-packages" aria-live="polite"></div>
+      <div id="packageRanking" class="package-ranking" aria-live="polite"></div>
     </section>
 
-    <section class="data-section" id="currencySection" aria-labelledby="currencyTitle">
+    
+
+<section class="data-section" id="currencySection" aria-labelledby="currencyTitle">
       <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 02</p><h2 id="currencyTitle">Valor de las monedas</h2><p>Escribe una cantidad en la moneda local y mira su conversión real a pesos colombianos.</p></div><span class="section-chip">MONEDAS → COP</span></div>
       <div id="currencyTable" class="table-card" aria-live="polite"></div>
     </section>
 
-    <section class="data-section" id="tableSectionWrap" aria-labelledby="diamondTitle">
-      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 03</p><h2 id="diamondTitle">Paquetes de diamantes</h2><p>Solo se muestran países que tienen ventas de diamantes en la hoja.</p></div><span class="section-chip">VENTAS REALES</span></div>
-      <div id="packageRanking" class="package-ranking" aria-live="polite"></div>
-      <div class="country-selector-heading"><span>Selecciona uno o varios países para abrir sus paquetes</span><button id="closeCountries" class="mini-button" type="button">Cerrar todos</button></div>
-      <div id="countryPackages" class="country-packages" aria-live="polite"></div>
+    
+
+<section class="data-section" id="fragmentsSection" aria-labelledby="fragmentsTitle">
+      <div class="data-section-heading"><div><p class="eyebrow">SECCIÓN 03</p><h2 id="fragmentsTitle">Fragmentos por nivel</h2><p>Recursos necesarios para mejorar cada evolutiva según el nivel.</p></div><span class="section-chip">EVOLUTIVAS</span></div>
+      <div id="fragmentsTable" class="table-card" aria-live="polite"></div>
     </section>
 
     <section class="insight-grid">

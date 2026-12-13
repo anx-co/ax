@@ -1,0 +1,18 @@
+{
+  "name": "Free Fire Priceboard",
+  "short_name": "Priceboard",
+  "lang": "es",
+  "start_url": "./1.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07101d",
+  "theme_color": "#0c755d",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/anx-co/udeki/main/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
