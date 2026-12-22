@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-12-22T05:34:41.083Z",
+  "source": "https://x-cargo.co/#rastreo",
+  "tracking": {
+    "2611305867185080": {
+      "trackingNumber": "2611305867185080",
+      "destination": "Orito, Putumayo",
+      "orderStatus": "Creación del numero de orden",
+      "events": [
+        {
+          "id": 1,
+          "createdAt": "2026-12-09 20:05:14",
+          "code": 101,
+          "codeType": "line_haul",
+          "activity": "Creación del numero de orden",
+          "description": "En este momento el sistema asigna Tracking Number",
+          "location": ""
+        }
+      ],
+      "fetchedAt": "2026-12-22T05:34:38.478Z"
+    },
+    "2624944676476892": {
+      "trackingNumber": "2624944676476892",
+      "destination": "Orito, Putumayo",
+      "orderStatus": "Entregado al cliente",
+      "events": [
+        {
+          "id": 10,
+          "createdAt": "2026-12-21 10:14:10",
+          "code": 360,
+          "codeType": "line_haul",
+          "activity": "Entregado al cliente",
+          "description": "Paquete entregado a cliente final",
+          "location": "Orito, Putumayo"
+        },
+        {
+          "id": 9,
+          "createdAt": "2026-12-21 10:13:10",
+          "code": 303,
+          "codeType": "line_haul",
+          "activity": "Paquete próximo en entrega",
+          "description": "El operador puso el paquete en ruta para dirigirse a la ubicación de entrega",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 8,
+          "createdAt": "2026-12-20 20:05:38",
+          "code": 301,
+          "codeType": "line_haul",
+          "activity": "Asignado a ruta de última milla",
+          "description": "El paquete ha sido asignado a una ruta de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 7,
+          "createdAt": "2026-12-20 09:47:34",
+          "code": 131,
+          "codeType": "line_haul",
+          "activity": "Descontenerizado",
+          "description": "El contenedor ha sido abierto",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 4,
+          "createdAt": "2026-12-20 08:43:00",
+          "code": 200,
+          "codeType": "line_haul",
+          "activity": "Recibido",
+          "description": "El paquete ha sido recibido en una estación de intermedia o de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 5,
+          "createdAt": "2026-12-20 08:43:00",
+          "code": 201,
+          "codeType": "line_haul",
+          "activity": "En estación",
+          "description": "El paquete físicamente se encuentra en la estación",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 6,
+          "createdAt": "2026-12-20 08:43:00",
+          "code": 210,
+          "codeType": "line_haul",
+          "activity": "Disponible en estación de última milla",
+          "description": "Paquete que llegó a la estación y está en espera a ser asignado o en espera para ser enviado por primera vez",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 3,
+          "createdAt": "2026-12-18 00:52:30",
+          "code": 130,
+          "codeType": "line_haul",
+          "activity": "Contenerizado",
+          "description": "El contenedor ha sido cerrado",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 2,
+          "createdAt": "2026-12-17 16:21:25",
+          "code": 199,
+          "codeType": "line_haul",
+          "activity": "Aceptación de envío",
+          "description": "Envío recibido en estación por primera vez",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 1,
+          "createdAt": "2026-12-11 06:26:17",
+          "code": 101,
+          "codeType": "line_haul",
+          "activity": "Creación del numero de orden",
+          "description": "En este momento el sistema asigna Tracking Number",
+          "location": ""
+        }
+      ],
+      "fetchedAt": "2026-12-22T05:34:39.404Z"
+    },
+    "2678133804438656": {
+      "trackingNumber": "2678133804438656",
+      "destination": "Orito, Putumayo",
+      "orderStatus": "Entregado al cliente",
+      "events": [
+        {
+          "id": 11,
+          "createdAt": "2026-12-15 11:49:53",
+          "code": 360,
+          "codeType": "line_haul",
+          "activity": "Entregado al cliente",
+          "description": "Paquete entregado a cliente final",
+          "location": "Orito, Putumayo"
+        },
+        {
+          "id": 10,
+          "createdAt": "2026-12-15 07:37:10",
+          "code": 303,
+          "codeType": "line_haul",
+          "activity": "Paquete próximo en entrega",
+          "description": "El operador puso el paquete en ruta para dirigirse a la ubicación de entrega",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 9,
+          "createdAt": "2026-12-15 06:14:05",
+          "code": 301,
+          "codeType": "line_haul",
+          "activity": "Asignado a ruta de última milla",
+          "description": "El paquete ha sido asignado a una ruta de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 8,
+          "createdAt": "2026-12-14 13:10:07",
+          "code": 131,
+          "codeType": "line_haul",
+          "activity": "Descontenerizado",
+          "description": "El contenedor ha sido abierto",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 5,
+          "createdAt": "2026-12-14 11:57:19",
+          "code": 200,
+          "codeType": "line_haul",
+          "activity": "Recibido",
+          "description": "El paquete ha sido recibido en una estación de intermedia o de última milla",
+          "location": "Mocoa, Putumayo"
+        },
+        {
+          "id": 6,
+          "createdAt": "2026-12-14 11:57:19",
+          "code": 201,
+          "codeType": "line_haul",
+          "activity": "En estación",
+          "description": "El paquete físicamente se encuentra en la estación",
+          "location": "Mocoa, Putumayo"
+        },
+        {
+          "id": 7,
+          "createdAt": "2026-12-14 11:57:19",
+          "code": 210,
+          "codeType": "line_haul",
+          "activity": "Disponible en estación de última milla",
+          "description": "Paquete que llegó a la estación y está en espera a ser asignado o en espera para ser enviado por primera vez",
+          "location": "Mocoa, Putumayo"
+        },
+        {
+          "id": 4,
+          "createdAt": "2026-12-12 22:07:50",
+          "code": 130,
+          "codeType": "line_haul",
+          "activity": "Contenerizado",
+          "description": "El contenedor ha sido cerrado",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 3,
+          "createdAt": "2026-12-11 01:07:59",
+          "code": 225,
+          "codeType": "line_haul",
+          "activity": "En Transito",
+          "description": "El paquete esta en transito",
+          "location": ""
+        },
+        {
+          "id": 2,
+          "createdAt": "2026-12-07 17:54:09",
+          "code": 199,
+          "codeType": "line_haul",
+          "activity": "Aceptación de envío",
+          "description": "Envío recibido en estación por primera vez",
+          "location": ""
+        },
+        {
+          "id": 1,
+          "createdAt": "2026-11-25 03:18:22",
+          "code": 101,
+          "codeType": "line_haul",
+          "activity": "Creación del número de órden",
+          "description": "En este momento el sistema asigna Tracking Number",
+          "location": ""
+        }
+      ],
+      "fetchedAt": "2026-12-22T05:34:40.245Z"
+    },
+    "2657750345063783": {
+      "trackingNumber": "2657750345063783",
+      "destination": "Orito, Putumayo",
+      "orderStatus": "Entregado al cliente",
+      "events": [
+        {
+          "id": 13,
+          "createdAt": "2026-06-26 09:22:54",
+          "code": 360,
+          "codeType": "line_haul",
+          "activity": "Entregado al cliente",
+          "description": "Paquete entregado a cliente final",
+          "location": "Orito, Putumayo"
+        },
+        {
+          "id": 12,
+          "createdAt": "2026-06-26 09:21:54",
+          "code": 303,
+          "codeType": "line_haul",
+          "activity": "Paquete próximo en entrega",
+          "description": "El operador puso el paquete en ruta para dirigirse a la ubicación de entrega",
+          "location": "Bogota D.C, Bogota D.C"
+        },
+        {
+          "id": 11,
+          "createdAt": "2026-06-26 07:55:45",
+          "code": 301,
+          "codeType": "line_haul",
+          "activity": "Asignado a ruta de última milla",
+          "description": "El paquete ha sido asignado a una ruta de última milla",
+          "location": "Bogota D.C, Bogota D.C"
+        },
+        {
+          "id": 9,
+          "createdAt": "2026-06-25 23:20:35",
+          "code": 206,
+          "codeType": "line_haul",
+          "activity": "Regreso a la estación",
+          "description": "Estado transitorio para devolver los paquetes que se encentraban en ruta de última milla a la estación nuevamente",
+          "location": "Bogota D.C, Bogota D.C"
+        },
+        {
+          "id": 10,
+          "createdAt": "2026-06-25 23:20:35",
+          "code": 207,
+          "codeType": "line_haul",
+          "activity": "En espera para salir de nuevo a ruta de entrega",
+          "description": "Paquete que volvió a la estación tras salir a ruta de última milla y está en espera a ser asignado nuevamente",
+          "location": "Bogota D.C, Bogota D.C"
+        },
+        {
+          "id": 8,
+          "createdAt": "2026-06-25 07:49:58",
+          "code": 301,
+          "codeType": "line_haul",
+          "activity": "Asignado a ruta de última milla",
+          "description": "El paquete ha sido asignado a una ruta de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 7,
+          "createdAt": "2026-06-24 08:01:14",
+          "code": 131,
+          "codeType": "line_haul",
+          "activity": "Descontenerizado",
+          "description": "El contenedor ha sido abierto",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 4,
+          "createdAt": "2026-06-24 07:33:08",
+          "code": 200,
+          "codeType": "line_haul",
+          "activity": "Recibido",
+          "description": "El paquete ha sido recibido en una estación de intermedia o de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 5,
+          "createdAt": "2026-06-24 07:33:08",
+          "code": 201,
+          "codeType": "line_haul",
+          "activity": "En estación",
+          "description": "El paquete físicamente se encuentra en la estación",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 6,
+          "createdAt": "2026-06-24 07:33:08",
+          "code": 210,
+          "codeType": "line_haul",
+          "activity": "Disponible en estación de última milla",
+          "description": "Paquete que llegó a la estación y está en espera a ser asignado o en espera para ser enviado por primera vez",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 3,
+          "createdAt": "2026-06-22 13:27:50",
+          "code": 130,
+          "codeType": "line_haul",
+          "activity": "Contenerizado",
+          "description": "El contenedor ha sido cerrado",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 2,
+          "createdAt": "2026-06-22 11:25:47",
+          "code": 199,
+          "codeType": "line_haul",
+          "activity": "Aceptación de envío",
+          "description": "Envío recibido en estación por primera vez",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 1,
+          "createdAt": "2026-06-11 18:46:21",
+          "code": 101,
+          "codeType": "line_haul",
+          "activity": "Creación del numero de orden",
+          "description": "En este momento el sistema asigna Tracking Number",
+          "location": ""
+        }
+      ],
+      "fetchedAt": "2026-12-22T05:34:41.080Z"
+    }
+  }
+}
