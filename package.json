@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update-tracking": "node scripts/update_tracking.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}
