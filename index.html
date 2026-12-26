@@ -183,6 +183,7 @@
     <a href="https://udeki.duckdns.org/" class="btn">Plataforma</a>
     <a href="https://udeki.duckdns.org/index1.html" class="btn">Notas</a>
     <button id="notify-index" class="btn notify-btn" type="button">Activar notificaciones</button>
+    <button id="test-notify-index" class="btn notify-btn" type="button">Probar notificación</button>
   </main>
 
   <!-- Versión en el lado opuesto (abajo centro) -->
@@ -286,6 +287,17 @@
       const permission = await Notification.requestPermission();
       updateNotificationButton();
       if (permission === 'granted') localStorage.removeItem(notifyKey);
+    });
+    document.getElementById('test-notify-index')?.addEventListener('click', async () => {
+      if (!('Notification' in window)) { alert('Este navegador no admite notificaciones web.'); return; }
+      if (Notification.permission !== 'granted') {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') return;
+      }
+      const registration = await navigator.serviceWorker?.ready;
+      const options = { body: 'Esta es una notificación de prueba desde index.html.', icon: './icon-192.png', badge: './icon-192.png', tag: 'xcargo-test-index', data: { url: './index.html' } };
+      if (registration) await registration.showNotification('X-Cargo: prueba correcta', options);
+      else new Notification('X-Cargo: prueba correcta', options);
     });
     updateNotificationButton();
     async function checkTrackingUpdates() {
