@@ -103,7 +103,9 @@ self.addEventListener('push', event => {
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    const target = new URL(event.notification.data?.url || './2.html', self.location.origin).href;
+    // Resolver rutas relativas contra el ámbito real del SW (/ax/), no contra
+    // la raíz del dominio, para evitar abrir anx-co.github.io/index.html.
+    const target = new URL(event.notification.data?.url || './2.html', self.registration.scope).href;
     for (const client of list) {
       if ('focus' in client) { client.navigate(target); return client.focus(); }
     }
