@@ -89,9 +89,9 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (_) {}
-  const title = data.title || 'X-Cargo: nuevo movimiento';
+  const title = data.title || 'ANX CO';
   const options = {
-    body: data.body || 'Se detectó una actualización en una guía de rastreo.',
+    body: data.body || 'Hay nuevas actualizaciones en la página, dale click para revisarlas.',
     icon: './icon-192.png',
     badge: './icon-192.png',
     tag: data.tag || 'xcargo-tracking-update',

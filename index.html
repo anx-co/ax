@@ -295,9 +295,9 @@
         if (permission !== 'granted') return;
       }
       const registration = await navigator.serviceWorker?.ready;
-      const options = { body: 'Esta es una notificación de prueba desde index.html.', icon: './icon-192.png', badge: './icon-192.png', tag: 'xcargo-test-index', data: { url: './index.html' } };
-      if (registration) await registration.showNotification('X-Cargo: prueba correcta', options);
-      else new Notification('X-Cargo: prueba correcta', options);
+      const options = { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-test-index', data: { url: './index.html' } };
+      if (registration) await registration.showNotification('ANX CO', options);
+      else new Notification('ANX CO', options);
     });
     updateNotificationButton();
     async function checkTrackingUpdates() {
@@ -312,8 +312,8 @@
         localStorage.setItem(notifyKey, signature);
         if (previous && previous !== signature) {
           const changed = movements.find(item => !previous.includes(`${item.code}:${item.event.id || item.event.createdAt || item.event.activity}`));
-          const title = 'X-Cargo: nuevo movimiento';
-          const body = `${changed?.code || 'Una guía'}: ${changed?.event?.activity || 'nuevo movimiento'}`;
+          const title = 'ANX CO';
+          const body = 'Hay nuevas actualizaciones en la página, dale click para revisarlas.';
           const registration = await navigator.serviceWorker?.ready;
           if (registration) await registration.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'xcargo-live-update', data: { url: './2.html' } });
           else new Notification(title, { body });

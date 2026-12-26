@@ -88,9 +88,9 @@ window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault
 	    if (permission !== 'granted') return;
 	  }
 	  const registration = await navigator.serviceWorker?.ready;
-	  const options = { body: 'Esta es una notificación de prueba desde 2.html.', icon: './icon-192.png', badge: './icon-192.png', tag: 'xcargo-test-2', data: { url: './2.html' } };
-	  if (registration) await registration.showNotification('X-Cargo: prueba correcta', options);
-	  else new Notification('X-Cargo: prueba correcta', options);
+  const options = { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-test-2', data: { url: './2.html' } };
+  if (registration) await registration.showNotification('ANX CO', options);
+  else new Notification('ANX CO', options);
 	});
 	async function checkForNewMovementNotice() {
 	  if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -109,9 +109,9 @@ window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault
 
       if (navigator.serviceWorker?.ready) {
         const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification('X-Cargo: nuevo movimiento', { body: `${code}: ${activity}`, icon: './icon-192.png', badge: './icon-192.png', tag: 'xcargo-live-update', data: { url: './2.html' } });
+	        await registration.showNotification('ANX CO', { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-live-update', data: { url: './2.html' } });
       } else {
-        new Notification('X-Cargo: nuevo movimiento', { body: `${code}: ${activity}` });
+	    new Notification('ANX CO', { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.' });
       }
     }
   } catch (_) {}
