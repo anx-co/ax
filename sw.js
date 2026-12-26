@@ -6,6 +6,7 @@ const APP_SHELL = [
   './2.html',
   './datos.json',
   './manifest.webmanifest',
+  './manifest-index.webmanifest',
   './icon-192.png',
   './icon-512.png'
 ];
