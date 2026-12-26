@@ -1,6 +1,6 @@
 {
-  "name": "X-Cargo Track Monitor",
-  "short_name": "X-Cargo Track",
+  "name": "ANX CO",
+  "short_name": "ANX CO",
   "description": "Monitor de códigos de rastreo X-Cargo",
   "start_url": "./2.html",
   "scope": "./",
