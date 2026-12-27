@@ -1,12 +1,21 @@
 {
-  "generatedAt": "2026-12-27T01:59:25.775Z",
+  "generatedAt": "2026-12-27T08:38:23.364Z",
   "source": "https://x-cargo.co/#rastreo",
   "tracking": {
     "2611305867185080": {
       "trackingNumber": "2611305867185080",
       "destination": "Orito, Putumayo",
-      "orderStatus": "Aceptación de envío",
+      "orderStatus": "Contenerizado",
       "events": [
+        {
+          "id": 3,
+          "createdAt": "2026-12-27 02:05:06",
+          "code": 130,
+          "codeType": "line_haul",
+          "activity": "Contenerizado",
+          "description": "El contenedor ha sido cerrado",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
         {
           "id": 2,
           "createdAt": "2026-12-26 14:14:21",
@@ -26,7 +35,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-27T01:59:25.190Z"
+      "fetchedAt": "2026-12-27T08:38:22.807Z"
     },
     "2624944676476892": {
       "trackingNumber": "2624944676476892",
@@ -124,7 +133,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-27T01:59:25.413Z"
+      "fetchedAt": "2026-12-27T08:38:23.002Z"
     },
     "2678133804438656": {
       "trackingNumber": "2678133804438656",
@@ -231,7 +240,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-27T01:59:25.590Z"
+      "fetchedAt": "2026-12-27T08:38:23.184Z"
     },
     "2657750345063783": {
       "trackingNumber": "2657750345063783",
@@ -356,7 +365,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-27T01:59:25.773Z"
+      "fetchedAt": "2026-12-27T08:38:23.363Z"
     }
   }
 }
