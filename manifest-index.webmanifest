@@ -1,6 +1,6 @@
 {
-  "name": "ANX CO",
-  "short_name": "ANX CO",
+  "name": "ANX CO - Inicio",
+  "short_name": "ANX CO - Inicio",
   "description": "Inicio del monitor X-Cargo",
   "start_url": "./index.html",
   "scope": "./",

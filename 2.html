@@ -88,7 +88,7 @@ window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault
 	    if (permission !== 'granted') return;
 	  }
 	  const registration = await navigator.serviceWorker?.ready;
-  const options = { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-test-2', data: { url: './2.html' } };
+  const options = { body: 'Hay una nueva actualización de estado en el paquete, dale click para verlo.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-test-2', data: { url: './2.html' } };
   if (registration) await registration.showNotification('ANX CO', options);
   else new Notification('ANX CO', options);
 	});
@@ -109,9 +109,9 @@ window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault
 
       if (navigator.serviceWorker?.ready) {
         const registration = await navigator.serviceWorker.ready;
-	        await registration.showNotification('ANX CO', { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-live-update', data: { url: './2.html' } });
+	        await registration.showNotification('ANX CO', { body: 'Hay una nueva actualización de estado en el paquete, dale click para verlo.', icon: './icon-192.png', badge: './icon-192.png', tag: 'anx-live-update', data: { url: './2.html' } });
       } else {
-	    new Notification('ANX CO', { body: 'Hay nuevas actualizaciones en la página, dale click para revisarlas.' });
+	    new Notification('ANX CO', { body: 'Hay una nueva actualización de estado en el paquete, dale click para verlo.' });
       }
     }
   } catch (_) {}
