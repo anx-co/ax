@@ -10,6 +10,7 @@
 .install-app{border:1px solid #0c755d;background:#0c755d;color:#fff;border-radius:100px;padding:10px 15px;font:11px 'DM Mono',monospace;cursor:pointer;margin-left:10px}.install-app:hover{background:#095843}@media(max-width:560px){.install-app{margin:12px 0 0}}
 .notify-app{border-color:#b63d3d;background:#fff;color:#a52f2f}.notify-app:disabled{opacity:.7;cursor:default}.notify-app:hover{background:#fff4f4}@media(max-width:560px){.app{padding-left:12px;padding-right:12px}.header{height:auto;min-height:70px;gap:10px;align-items:flex-start;padding:14px 0;flex-wrap:wrap}.header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px}.header .install-app,.header #notify-app{margin:0}.intro h1{font-size:clamp(30px,10vw,38px)}.intro p{font-size:13px}.heading{gap:9px;align-items:flex-start}.heading-main{overflow:hidden}.heading h2{font-size:clamp(13px,4.2vw,18px);letter-spacing:-.06em;overflow-wrap:anywhere}.movement-age{margin-left:auto}.status{gap:10px;align-items:flex-end}.status strong{max-width:58%;overflow-wrap:anywhere}.status .badge{white-space:nowrap}.title{flex-wrap:wrap}.title h3{flex:1 1 150px}.title .code{flex:0 0 auto}.footer{gap:8px;align-items:flex-start;flex-direction:column}.footer span{font-size:10px}}
 .elapsed-gap{display:flex;align-items:center;gap:8px;margin:0 0 0 13px;padding:3px 0 7px;color:#d62828;font:700 10px/1.2 'DM Mono',monospace}.elapsed-gap::before{content:'';width:1px;height:14px;background:#d62828;opacity:.35}.elapsed-gap strong{font-size:9px;letter-spacing:.03em;text-transform:uppercase}.elapsed-gap span{font-size:12px;letter-spacing:.02em}@media(max-width:560px){.elapsed-gap{margin-left:11px;padding-bottom:6px}.elapsed-gap span{font-size:10px}.elapsed-gap strong{font-size:8px}}
+.elapsed-gap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0;padding:5px 0 8px;color:#d62828;font:700 12px/1.2 'DM Mono',monospace;letter-spacing:.02em}.elapsed-gap span{font-size:12px;white-space:nowrap}@media(max-width:560px){.elapsed-gap{padding:4px 0 7px}.elapsed-gap span{font-size:11px}}
 </style></head>
 <body>
 <main class="app">
@@ -89,7 +90,7 @@ const FALLBACK={};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;'
         if (index < events.length - 1) {
           const gap = document.createElement('div');
           gap.className = 'elapsed-gap';
-          gap.innerHTML = `<strong>Tiempo entre movimientos</strong><span>${elapsedParts(events[index + 1].createdAt, event.createdAt)}</span>`;
+          gap.innerHTML = `<span>${elapsedParts(events[index + 1].createdAt, event.createdAt)}</span>`;
           eventElements[index].after(gap);
         }
       });
@@ -97,8 +98,8 @@ const FALLBACK={};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;'
       if (!isDelivered(data, events[0])) {
         const waiting = document.createElement('div');
         waiting.className = 'elapsed-gap';
-        waiting.innerHTML = `<strong>Esperando actualización</strong><span>${elapsedParts(events[0].createdAt)}</span>`;
-        eventElements[eventElements.length - 1].after(waiting);
+        waiting.innerHTML = `<span>${elapsedParts(events[0].createdAt)}</span>`;
+        eventElements[0].after(waiting);
       }
     });
   }
