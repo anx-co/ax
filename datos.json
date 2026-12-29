@@ -1,12 +1,48 @@
 {
-  "generatedAt": "2026-12-29T08:29:25.528Z",
+  "generatedAt": "2026-12-29T16:44:48.242Z",
   "source": "https://x-cargo.co/#rastreo",
   "tracking": {
     "2611305867185080": {
       "trackingNumber": "2611305867185080",
       "destination": "Orito, Putumayo",
-      "orderStatus": "Contenerizado",
+      "orderStatus": "Descontenerizado",
       "events": [
+        {
+          "id": 7,
+          "createdAt": "2026-12-29 06:57:07",
+          "code": 131,
+          "codeType": "line_haul",
+          "activity": "Descontenerizado",
+          "description": "El contenedor ha sido abierto",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 4,
+          "createdAt": "2026-12-29 06:55:29",
+          "code": 200,
+          "codeType": "line_haul",
+          "activity": "Recibido",
+          "description": "El paquete ha sido recibido en una estación de intermedia o de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 5,
+          "createdAt": "2026-12-29 06:55:29",
+          "code": 201,
+          "codeType": "line_haul",
+          "activity": "En estación",
+          "description": "El paquete físicamente se encuentra en la estación",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 6,
+          "createdAt": "2026-12-29 06:55:29",
+          "code": 210,
+          "codeType": "line_haul",
+          "activity": "Disponible en estación de última milla",
+          "description": "Paquete que llegó a la estación y está en espera a ser asignado o en espera para ser enviado por primera vez",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
         {
           "id": 3,
           "createdAt": "2026-12-27 02:05:06",
@@ -35,7 +71,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T08:29:24.953Z"
+      "fetchedAt": "2026-12-29T16:44:47.481Z"
     },
     "2624944676476892": {
       "trackingNumber": "2624944676476892",
@@ -133,7 +169,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T08:29:25.136Z"
+      "fetchedAt": "2026-12-29T16:44:47.728Z"
     },
     "2678133804438656": {
       "trackingNumber": "2678133804438656",
@@ -240,7 +276,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T08:29:25.347Z"
+      "fetchedAt": "2026-12-29T16:44:47.997Z"
     },
     "2657750345063783": {
       "trackingNumber": "2657750345063783",
@@ -365,7 +401,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T08:29:25.527Z"
+      "fetchedAt": "2026-12-29T16:44:48.241Z"
     }
   }
 }
