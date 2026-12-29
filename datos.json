@@ -1,12 +1,39 @@
 {
-  "generatedAt": "2026-12-29T16:44:48.242Z",
+  "generatedAt": "2026-12-29T22:28:47.051Z",
   "source": "https://x-cargo.co/#rastreo",
   "tracking": {
     "2611305867185080": {
       "trackingNumber": "2611305867185080",
       "destination": "Orito, Putumayo",
-      "orderStatus": "Descontenerizado",
+      "orderStatus": "Entregado al cliente",
       "events": [
+        {
+          "id": 10,
+          "createdAt": "2026-12-29 15:10:41",
+          "code": 360,
+          "codeType": "line_haul",
+          "activity": "Entregado al cliente",
+          "description": "Paquete entregado a cliente final",
+          "location": "Orito, Putumayo"
+        },
+        {
+          "id": 9,
+          "createdAt": "2026-12-29 15:09:41",
+          "code": 303,
+          "codeType": "line_haul",
+          "activity": "Paquete próximo en entrega",
+          "description": "El operador puso el paquete en ruta para dirigirse a la ubicación de entrega",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
+        {
+          "id": 8,
+          "createdAt": "2026-12-29 14:29:16",
+          "code": 301,
+          "codeType": "line_haul",
+          "activity": "Asignado a ruta de última milla",
+          "description": "El paquete ha sido asignado a una ruta de última milla",
+          "location": "Barrios Unidos, Cundinamarca"
+        },
         {
           "id": 7,
           "createdAt": "2026-12-29 06:57:07",
@@ -71,7 +98,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T16:44:47.481Z"
+      "fetchedAt": "2026-12-29T22:28:46.367Z"
     },
     "2624944676476892": {
       "trackingNumber": "2624944676476892",
@@ -169,7 +196,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T16:44:47.728Z"
+      "fetchedAt": "2026-12-29T22:28:46.606Z"
     },
     "2678133804438656": {
       "trackingNumber": "2678133804438656",
@@ -276,7 +303,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T16:44:47.997Z"
+      "fetchedAt": "2026-12-29T22:28:46.824Z"
     },
     "2657750345063783": {
       "trackingNumber": "2657750345063783",
@@ -401,7 +428,7 @@
           "location": ""
         }
       ],
-      "fetchedAt": "2026-12-29T16:44:48.241Z"
+      "fetchedAt": "2026-12-29T22:28:47.050Z"
     }
   }
 }
