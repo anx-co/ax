@@ -164,9 +164,23 @@ function addToCart(countryName,index){
   const mode=state.paymentMode, key=`${country.name}|${index}|${mode}`;
   const discount=country.name==='República Dominicana' ? (paypalDiscounts[index] || [0,0]) : [0,0];
   const existing=cartItems.find(item=>item.key===key);
-  if(existing) existing.quantity+=1;
-  else cartItems.push({key,countryName:country.name,countryFlag:country.flag,packageLabel:packageLabels[index],currency:country.currency,paymentMode:mode,paymentLabel:paymentFees[mode].label,localPrice:adjustedLocalValue(country,country.packages[index],mode),copPrice:copValue(country,country.packages[index])*(1+paymentFees[mode].rate),hasDiscount:country.name==='República Dominicana',discountLocalPrice:discount[0]*(1+paymentFees[mode].rate),discountCopPrice:discount[1]*(1+paymentFees[mode].rate),quantity:1});
+  if(existing) return;
+  cartItems.push({key,countryName:country.name,countryFlag:country.flag,packageLabel:packageLabels[index],currency:country.currency,paymentMode:mode,paymentLabel:paymentFees[mode].label,localPrice:adjustedLocalValue(country,country.packages[index],mode),copPrice:copValue(country,country.packages[index])*(1+paymentFees[mode].rate),hasDiscount:country.name==='República Dominicana',discountLocalPrice:discount[0]*(1+paymentFees[mode].rate),discountCopPrice:discount[1]*(1+paymentFees[mode].rate),quantity:1});
   renderCart();
+  renderCountryPackages(filteredCountries());
+}
+
+function removeCartItem(key){
+  const index=cartItems.findIndex(item=>item.key===key);
+  if(index>=0) cartItems.splice(index,1);
+  renderCart();
+  renderCountryPackages(filteredCountries());
+}
+
+function toggleCartItem(countryName,index){
+  const key=`${countryName}|${index}|${state.paymentMode}`;
+  if(cartItems.some(item=>item.key===key)) removeCartItem(key);
+  else addToCart(countryName,index);
 }
 
 function updateCartItem(index,delta){
@@ -182,6 +196,8 @@ function renderCart(){
   if(!content || !count) return;
   const totalItems=cartItems.reduce((sum,item)=>sum+item.quantity,0);
   count.textContent=`${totalItems} ${totalItems===1?'artículo':'artículos'}`;
+  const launcherCount=$('cartLauncherCount');
+  if(launcherCount) launcherCount.textContent=totalItems;
   if(!cartItems.length){content.innerHTML='<div class="cart-empty">La cesta está vacía. Añade un paquete desde cualquier país.</div>';return;}
   const groups=[];
   cartItems.forEach((item,index)=>{
@@ -199,16 +215,42 @@ function renderCart(){
     const discountHead=hasDiscount?'<th>DESCUENTO</th><th>COP</th>':'';
     const discountCells=item=>hasDiscount?`<td>${item.hasDiscount?money(item.discountLocalPrice*item.quantity,item.currency):'—'}</td><td>${item.hasDiscount?money(item.discountCopPrice*item.quantity,'COP'):'—'}</td>`:'';
     const discountTotals=hasDiscount?`<th>${money(discountLocalTotal,group.currency)}</th><th>${money(discountCopTotal,'COP')}</th>`:'';
-    return `<article class="cart-group"><div class="cart-group-title"><strong>${group.currency}</strong><span>${group.paymentLabel}${hasDiscount?' · RD con descuento':''}</span></div><div class="cart-table-wrap"><table class="cart-table ${hasDiscount?'cart-table-discount':''}"><thead><tr><th>ARTÍCULO</th><th>MONEDA</th><th>COP</th>${discountHead}<th>CANT.</th><th></th></tr></thead><tbody>${group.items.map(item=>`<tr><td><span class="cart-item-name">${item.countryFlag} ${item.packageLabel}</span><small>${item.countryName}</small></td><td>${money(item.localPrice*item.quantity,item.currency)}</td><td>${money(item.copPrice*item.quantity,'COP')}</td>${discountCells(item)}<td><span class="quantity-control"><button type="button" data-cart-action="minus" data-cart-index="${item.cartIndex}" aria-label="Disminuir cantidad">−</button><b>${item.quantity}</b><button type="button" data-cart-action="plus" data-cart-index="${item.cartIndex}" aria-label="Aumentar cantidad">+</button></span></td><td><button class="cart-remove" type="button" data-cart-action="remove" data-cart-index="${item.cartIndex}">×</button></td></tr>`).join('')}</tbody><tfoot><tr><th>RECUENTO</th><th>${money(localTotal,group.currency)}</th><th>${money(copTotal,'COP')}</th>${discountTotals}<th colspan="2"></th></tr></tfoot></table></div></article>`;
+    return `<article class="cart-group"><div class="cart-group-title"><strong>${group.currency}</strong><span>${group.paymentLabel}${hasDiscount?' · RD con descuento':''}</span></div><div class="cart-table-wrap"><table class="cart-table ${hasDiscount?'cart-table-discount':''}"><thead><tr><th>ARTÍCULO</th><th>MONEDA</th><th>COP</th>${discountHead}<th>UNID.</th><th></th></tr></thead><tbody>${group.items.map(item=>`<tr><td><span class="cart-item-name">${item.countryFlag} ${item.packageLabel}</span><small>${item.countryName}</small></td><td>${money(item.localPrice*item.quantity,item.currency)}</td><td>${money(item.copPrice*item.quantity,'COP')}</td>${discountCells(item)}<td><span class="quantity-fixed">1</span></td><td><button class="cart-remove" type="button" data-cart-action="remove" data-cart-index="${item.cartIndex}" aria-label="Quitar artículo">×</button></td></tr>`).join('')}</tbody><tfoot><tr><th>RECUENTO</th><th>${money(localTotal,group.currency)}</th><th>${money(copTotal,'COP')}</th>${discountTotals}<th colspan="2"></th></tr></tfoot></table></div></article>`;
   }).join('')+'<button class="clear-cart" type="button" data-cart-action="clear">Vaciar cesta</button>';
   content.querySelectorAll('[data-cart-action]').forEach(button=>button.addEventListener('click',()=>{
     const action=button.dataset.cartAction;
-    if(action==='clear'){cartItems=[];renderCart();return}
+    if(action==='clear'){cartItems=[];renderCart();renderCountryPackages(filteredCountries());return}
     const index=Number(button.dataset.cartIndex);
-    if(action==='plus') updateCartItem(index,1);
-    if(action==='minus') updateCartItem(index,-1);
-    if(action==='remove'){cartItems.splice(index,1);renderCart()}
+    if(action==='remove' && cartItems[index]) removeCartItem(cartItems[index].key);
   }));
+}
+
+function setCartOpen(open){
+  const panel=$('cartSection'), launcher=$('cartLauncher');
+  if(!panel || !launcher) return;
+  panel.classList.toggle('is-closed',!open);
+  panel.setAttribute('aria-hidden',String(!open));
+  launcher.setAttribute('aria-expanded',String(open));
+}
+
+function enableCartDrag(){
+  const panel=$('cartSection'), handle=panel?.querySelector('.cart-drag-handle');
+  if(!panel || !handle) return;
+  let dragging=false, offsetX=0, offsetY=0;
+  handle.addEventListener('pointerdown',event=>{
+    if(event.target.closest('button')) return;
+    const rect=panel.getBoundingClientRect();
+    panel.style.left=`${rect.left}px`; panel.style.top=`${rect.top}px`; panel.style.right='auto';
+    offsetX=event.clientX-rect.left; offsetY=event.clientY-rect.top; dragging=true; panel.classList.add('is-dragging'); handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove',event=>{
+    if(!dragging) return;
+    const maxX=Math.max(8,window.innerWidth-panel.offsetWidth-8), maxY=Math.max(8,window.innerHeight-panel.offsetHeight-8);
+    panel.style.left=`${Math.min(maxX,Math.max(8,event.clientX-offsetX))}px`;
+    panel.style.top=`${Math.min(maxY,Math.max(8,event.clientY-offsetY))}px`;
+  });
+  const stop=event=>{if(!dragging)return;dragging=false;panel.classList.remove('is-dragging');try{handle.releasePointerCapture(event.pointerId)}catch(error){}};
+  handle.addEventListener('pointerup',stop); handle.addEventListener('pointercancel',stop);
 }
 
 function renderCountryPackages(rows){
@@ -218,10 +260,10 @@ function renderCountryPackages(rows){
     const unavailable=state.paymentMode==='paypal' && !paymentAvailable(country);
     const modeLabel=unavailable ? 'PayPal no disponible' : mode.label;
     const start=unavailable ? '<span class="payment-unavailable">No disponible</span>' : money(adjustedCopValue(country,country.packages[0]),'COP');
-    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles${paypal?' · PayPal cada 2 meses':''}</small></span></span><span class="toggle-price">${modeLabel}: ${start} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>${modeLabel} en COP</th>${paypal?'<th class="paypal-head">PayPal · cada 2 meses</th>':''}<th>Cesta</th></tr></thead><tbody>${country.packages.map((price,index)=>{const discount=paypalDiscounts[index]||[0,0];const adjusted=unavailable?'<span class="payment-unavailable">No admite PayPal</span>':money(adjustedCopValue(country,price),'COP');return `<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop payment-result">${adjusted}<small>Base: ${money(copValue(country,price),'COP')}</small></td>${paypal?`<td class="paypal-cell"><strong>Descuento ${mode.rate ? '+'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:4}).format(mode.rate*100)+'%' : ''}</strong><div class="discount-values"><span>${money(discount[0]*(1+mode.rate),'DOP')}</span><b>${money(discount[1]*(1+mode.rate),'COP')}</b></div>${mode.rate?`<small class="discount-base">Base: ${money(discount[0],'DOP')} · ${money(discount[1],'COP')}</small>`:''}</td>`:''}<td class="cart-action-cell"><button class="add-cart" type="button" data-add-cart="${country.name}|${index}" ${unavailable?'disabled':''}>+ Añadir</button></td></tr>`}).join('')}</tbody></table></div></div></article>`;
+    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles${paypal?' · PayPal cada 2 meses':''}</small></span></span><span class="toggle-price">${modeLabel}: ${start} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>${modeLabel} en COP</th>${paypal?'<th class="paypal-head">PayPal · cada 2 meses</th>':''}<th>Seleccionar</th></tr></thead><tbody>${country.packages.map((price,index)=>{const discount=paypalDiscounts[index]||[0,0];const adjusted=unavailable?'<span class="payment-unavailable">No admite PayPal</span>':money(adjustedCopValue(country,price),'COP');const key=`${country.name}|${index}|${state.paymentMode}`;const selected=cartItems.some(item=>item.key===key);return `<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop payment-result">${adjusted}<small>Base: ${money(copValue(country,price),'COP')}</small></td>${paypal?`<td class="paypal-cell"><strong>Descuento ${mode.rate ? '+'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:4}).format(mode.rate*100)+'%' : ''}</strong><div class="discount-values"><span>${money(discount[0]*(1+mode.rate),'DOP')}</span><b>${money(discount[1]*(1+mode.rate),'COP')}</b></div>${mode.rate?`<small class="discount-base">Base: ${money(discount[0],'DOP')} · ${money(discount[1],'COP')}</small>`:''}</td>`:''}<td class="cart-action-cell"><button class="add-cart ${selected?'is-selected':''}" type="button" data-add-cart="${country.name}|${index}" aria-label="${selected?'Quitar':'Seleccionar'} ${packageLabels[index]}" aria-pressed="${selected}" ${unavailable?'disabled':''}>${selected?'✓':'+'}</button></td></tr>`}).join('')}</tbody></table></div></div></article>`;
   }).join('') || '<div class="empty">No hay países con ventas registradas para esta búsqueda.</div>';
   $('countryPackages').querySelectorAll('.country-toggle').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.country;state.openCountries.has(name)?state.openCountries.delete(name):state.openCountries.add(name);renderCountryPackages(filteredCountries())}));
-  $('countryPackages').querySelectorAll('[data-add-cart]').forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();const [countryName,index]=button.dataset.addCart.split('|');addToCart(countryName,Number(index))}));
+  $('countryPackages').querySelectorAll('[data-add-cart]').forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();const [countryName,index]=button.dataset.addCart.split('|');toggleCartItem(countryName,Number(index))}));
 }
 
 function renderMemberships(rows){
@@ -252,6 +294,9 @@ $('sortSelect').addEventListener('change', e => {state.sort=e.target.value;rende
 $('closeCountries').addEventListener('click',()=>{state.openCountries.clear();renderCountryPackages(filteredCountries())});
 $('footerYear').textContent = new Date().getFullYear();
 $('refreshButton').addEventListener('click', () => syncSheet({manual:true}));
+$('cartLauncher').addEventListener('click',()=>setCartOpen(true));
+$('cartClose').addEventListener('click',()=>setCartOpen(false));
+enableCartDrag();
 document.querySelectorAll('[data-payment-mode]').forEach(button=>button.addEventListener('click',()=>{
   state.paymentMode=button.dataset.paymentMode;
   document.querySelectorAll('[data-payment-mode]').forEach(item=>{item.classList.toggle('is-active',item===button); item.setAttribute('aria-pressed',item===button?'true':'false')});
