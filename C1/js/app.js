@@ -26,6 +26,7 @@ const copValue = (country, value) => country.name === 'Colombia' ? value : value
 const paymentAvailable = country => state.paymentMode !== 'paypal' || !paypalUnavailable.has(country.name);
 const adjustedCopValue = (country, value) => copValue(country, value) * (1 + paymentFees[state.paymentMode].rate);
 const compact = value => new Intl.NumberFormat('es-CO',{notation:'compact',maximumFractionDigits:1}).format(value);
+const adjustedLocalValue = (country, value, mode=state.paymentMode) => value * (1 + paymentFees[mode].rate);
 
 const paymentFees = {
   none: {label:'Sin comisión', short:'Base', rate:0},
@@ -34,6 +35,7 @@ const paymentFees = {
 };
 const paypalUnavailable = new Set(['Argentina','Bolivia','Ecuador','Paraguay','Uruguay']);
 let state = {view:'diamonds', search:'', sort:'country', openCountries:new Set(), currencyAmounts:{}, paymentMode:'none'};
+let cartItems = [];
 let lastFingerprint = '';
 const $ = id => document.getElementById(id);
 
@@ -156,22 +158,63 @@ function packageRankings(){
   }).join('')}</div>`;
 }
 
+function addToCart(countryName,index){
+  const country=countries.find(item=>item.name===countryName);
+  if(!country || !country.packages[index] || !paymentAvailable(country)) return;
+  const mode=state.paymentMode, key=`${country.name}|${index}|${mode}`;
+  const existing=cartItems.find(item=>item.key===key);
+  if(existing) existing.quantity+=1;
+  else cartItems.push({key,countryName:country.name,countryFlag:country.flag,packageLabel:packageLabels[index],currency:country.currency,paymentMode:mode,paymentLabel:paymentFees[mode].label,localPrice:adjustedLocalValue(country,country.packages[index],mode),copPrice:copValue(country,country.packages[index])*(1+paymentFees[mode].rate),quantity:1});
+  renderCart();
+}
+
+function updateCartItem(index,delta){
+  const item=cartItems[index];
+  if(!item) return;
+  item.quantity+=delta;
+  if(item.quantity<=0) cartItems.splice(index,1);
+  renderCart();
+}
+
+function renderCart(){
+  const content=$('cartContent'), count=$('cartCount');
+  if(!content || !count) return;
+  const totalItems=cartItems.reduce((sum,item)=>sum+item.quantity,0);
+  count.textContent=`${totalItems} ${totalItems===1?'artículo':'artículos'}`;
+  if(!cartItems.length){content.innerHTML='<div class="cart-empty">La cesta está vacía. Añade un paquete desde cualquier país.</div>';return;}
+  const groups=[];
+  cartItems.forEach((item,index)=>{
+    const key=`${item.currency}|${item.paymentMode}`;
+    let group=groups.find(value=>value.key===key);
+    if(!group){group={key,currency:item.currency,paymentLabel:item.paymentLabel,items:[]};groups.push(group)}
+    group.items.push({...item,cartIndex:index});
+  });
+  content.innerHTML=groups.map(group=>{
+    const localTotal=group.items.reduce((sum,item)=>sum+item.localPrice*item.quantity,0);
+    const copTotal=group.items.reduce((sum,item)=>sum+item.copPrice*item.quantity,0);
+    return `<article class="cart-group"><div class="cart-group-title"><strong>${group.currency}</strong><span>${group.paymentLabel}</span></div><div class="cart-table-wrap"><table class="cart-table"><thead><tr><th>ARTÍCULO</th><th>MONEDA</th><th>COP</th><th>CANT.</th><th></th></tr></thead><tbody>${group.items.map(item=>`<tr><td><span class="cart-item-name">${item.countryFlag} ${item.packageLabel}</span><small>${item.countryName}</small></td><td>${money(item.localPrice*item.quantity,item.currency)}</td><td>${money(item.copPrice*item.quantity,'COP')}</td><td><span class="quantity-control"><button type="button" data-cart-action="minus" data-cart-index="${item.cartIndex}" aria-label="Disminuir cantidad">−</button><b>${item.quantity}</b><button type="button" data-cart-action="plus" data-cart-index="${item.cartIndex}" aria-label="Aumentar cantidad">+</button></span></td><td><button class="cart-remove" type="button" data-cart-action="remove" data-cart-index="${item.cartIndex}">×</button></td></tr>`).join('')}</tbody><tfoot><tr><th>RECUENTO</th><th>${money(localTotal,group.currency)}</th><th>${money(copTotal,'COP')}</th><th colspan="2"></th></tr></tfoot></table></div></article>`;
+  }).join('')+'<button class="clear-cart" type="button" data-cart-action="clear">Vaciar cesta</button>';
+  content.querySelectorAll('[data-cart-action]').forEach(button=>button.addEventListener('click',()=>{
+    const action=button.dataset.cartAction;
+    if(action==='clear'){cartItems=[];renderCart();return}
+    const index=Number(button.dataset.cartIndex);
+    if(action==='plus') updateCartItem(index,1);
+    if(action==='minus') updateCartItem(index,-1);
+    if(action==='remove'){cartItems.splice(index,1);renderCart()}
+  }));
+}
+
 function renderCountryPackages(rows){
-  $('packageRanking').innerHTML=packageRankings();
   const mode=paymentFees[state.paymentMode];
   $('countryPackages').innerHTML=rows.map(country=>{
-    const open=state.openCountries.has(country.name);
-    const paypal=country.name==='República Dominicana';
+    const open=state.openCountries.has(country.name), paypal=country.name==='República Dominicana';
     const unavailable=state.paymentMode==='paypal' && !paymentAvailable(country);
     const modeLabel=unavailable ? 'PayPal no disponible' : mode.label;
     const start=unavailable ? '<span class="payment-unavailable">No disponible</span>' : money(adjustedCopValue(country,country.packages[0]),'COP');
-    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles${paypal?' · PayPal cada 2 meses':''}</small></span></span><span class="toggle-price">${modeLabel}: ${start} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>${modeLabel} en COP</th>${paypal?'<th class="paypal-head">PayPal · cada 2 meses</th>':''}</tr></thead><tbody>${country.packages.map((price,index)=>{const discount=paypalDiscounts[index]||[0,0];const adjusted=unavailable?'<span class="payment-unavailable">No admite PayPal</span>':money(adjustedCopValue(country,price),'COP');return `<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop payment-result">${adjusted}<small>Base: ${money(copValue(country,price),'COP')}</small></td>${paypal?`<td class="paypal-cell"><strong>Descuento ${mode.rate ? '+'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:4}).format(mode.rate*100)+'%' : ''}</strong><div class="discount-values"><span>${money(discount[0]*(1+mode.rate),'DOP')}</span><b>${money(discount[1]*(1+mode.rate),'COP')}</b></div>${mode.rate?`<small class="discount-base">Base: ${money(discount[0],'DOP')} · ${money(discount[1],'COP')}</small>`:''}</td>`:''}</tr>`}).join('')}</tbody></table></div></div></article>`;
+    return `<article class="country-panel ${open?'is-open':''}"><button class="country-toggle" type="button" data-country="${country.name}" aria-expanded="${open}"><span class="country-toggle-main"><span class="flag">${country.flag}</span><span><strong>${country.name}</strong><small>${country.currency} · ${country.packages.length} paquetes disponibles${paypal?' · PayPal cada 2 meses':''}</small></span></span><span class="toggle-price">${modeLabel}: ${start} <i>⌄</i></span></button><div class="country-details"><div class="country-details-inner"><table><thead><tr><th>Paquete</th><th>Diamantes incluidos</th><th>Precio en ${country.currency}</th><th>${modeLabel} en COP</th>${paypal?'<th class="paypal-head">PayPal · cada 2 meses</th>':''}<th>Cesta</th></tr></thead><tbody>${country.packages.map((price,index)=>{const discount=paypalDiscounts[index]||[0,0];const adjusted=unavailable?'<span class="payment-unavailable">No admite PayPal</span>':money(adjustedCopValue(country,price),'COP');return `<tr><td class="diamond-cell">${packageLabels[index]}</td><td>${country.diamonds[index]} 💎</td><td class="price">${money(price,country.currency)}</td><td class="cop payment-result">${adjusted}<small>Base: ${money(copValue(country,price),'COP')}</small></td>${paypal?`<td class="paypal-cell"><strong>Descuento ${mode.rate ? '+'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:4}).format(mode.rate*100)+'%' : ''}</strong><div class="discount-values"><span>${money(discount[0]*(1+mode.rate),'DOP')}</span><b>${money(discount[1]*(1+mode.rate),'COP')}</b></div>${mode.rate?`<small class="discount-base">Base: ${money(discount[0],'DOP')} · ${money(discount[1],'COP')}</small>`:''}</td>`:''}<td class="cart-action-cell"><button class="add-cart" type="button" data-add-cart="${country.name}|${index}" ${unavailable?'disabled':''}>+ Añadir</button></td></tr>`}).join('')}</tbody></table></div></div></article>`;
   }).join('') || '<div class="empty">No hay países con ventas registradas para esta búsqueda.</div>';
-  $('countryPackages').querySelectorAll('.country-toggle').forEach(button=>button.addEventListener('click',()=>{
-    const name=button.dataset.country;
-    state.openCountries.has(name) ? state.openCountries.delete(name) : state.openCountries.add(name);
-    renderCountryPackages(filteredCountries());
-  }));
+  $('countryPackages').querySelectorAll('.country-toggle').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.country;state.openCountries.has(name)?state.openCountries.delete(name):state.openCountries.add(name);renderCountryPackages(filteredCountries())}));
+  $('countryPackages').querySelectorAll('[data-add-cart]').forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();const [countryName,index]=button.dataset.addCart.split('|');addToCart(countryName,Number(index))}));
 }
 
 function renderMemberships(rows){
@@ -187,6 +230,7 @@ function render(){
   renderFragments();
   renderCurrencies();
   renderCountryPackages(rows);
+  renderCart();
   const best = countries.map(c=>({c,unit:copValue(c,c.packages[0])/c.diamonds[0]*100})).sort((a,b)=>a.unit-b.unit)[0];
   $('bestPrice').textContent = `${Math.round(best.unit).toLocaleString('es-CO')} COP`;
   $('bestDealTitle').textContent = `${best.c.name} rinde más`;
@@ -205,6 +249,7 @@ document.querySelectorAll('[data-payment-mode]').forEach(button=>button.addEvent
   state.paymentMode=button.dataset.paymentMode;
   document.querySelectorAll('[data-payment-mode]').forEach(item=>{item.classList.toggle('is-active',item===button); item.setAttribute('aria-pressed',item===button?'true':'false')});
   renderCountryPackages(filteredCountries());
+  renderCart();
 }));
 render();
 syncSheet();
