@@ -162,9 +162,10 @@ function addToCart(countryName,index){
   const country=countries.find(item=>item.name===countryName);
   if(!country || !country.packages[index] || !paymentAvailable(country)) return;
   const mode=state.paymentMode, key=`${country.name}|${index}|${mode}`;
+  const discount=country.name==='República Dominicana' ? (paypalDiscounts[index] || [0,0]) : [0,0];
   const existing=cartItems.find(item=>item.key===key);
   if(existing) existing.quantity+=1;
-  else cartItems.push({key,countryName:country.name,countryFlag:country.flag,packageLabel:packageLabels[index],currency:country.currency,paymentMode:mode,paymentLabel:paymentFees[mode].label,localPrice:adjustedLocalValue(country,country.packages[index],mode),copPrice:copValue(country,country.packages[index])*(1+paymentFees[mode].rate),quantity:1});
+  else cartItems.push({key,countryName:country.name,countryFlag:country.flag,packageLabel:packageLabels[index],currency:country.currency,paymentMode:mode,paymentLabel:paymentFees[mode].label,localPrice:adjustedLocalValue(country,country.packages[index],mode),copPrice:copValue(country,country.packages[index])*(1+paymentFees[mode].rate),hasDiscount:country.name==='República Dominicana',discountLocalPrice:discount[0]*(1+paymentFees[mode].rate),discountCopPrice:discount[1]*(1+paymentFees[mode].rate),quantity:1});
   renderCart();
 }
 
@@ -192,7 +193,13 @@ function renderCart(){
   content.innerHTML=groups.map(group=>{
     const localTotal=group.items.reduce((sum,item)=>sum+item.localPrice*item.quantity,0);
     const copTotal=group.items.reduce((sum,item)=>sum+item.copPrice*item.quantity,0);
-    return `<article class="cart-group"><div class="cart-group-title"><strong>${group.currency}</strong><span>${group.paymentLabel}</span></div><div class="cart-table-wrap"><table class="cart-table"><thead><tr><th>ARTÍCULO</th><th>MONEDA</th><th>COP</th><th>CANT.</th><th></th></tr></thead><tbody>${group.items.map(item=>`<tr><td><span class="cart-item-name">${item.countryFlag} ${item.packageLabel}</span><small>${item.countryName}</small></td><td>${money(item.localPrice*item.quantity,item.currency)}</td><td>${money(item.copPrice*item.quantity,'COP')}</td><td><span class="quantity-control"><button type="button" data-cart-action="minus" data-cart-index="${item.cartIndex}" aria-label="Disminuir cantidad">−</button><b>${item.quantity}</b><button type="button" data-cart-action="plus" data-cart-index="${item.cartIndex}" aria-label="Aumentar cantidad">+</button></span></td><td><button class="cart-remove" type="button" data-cart-action="remove" data-cart-index="${item.cartIndex}">×</button></td></tr>`).join('')}</tbody><tfoot><tr><th>RECUENTO</th><th>${money(localTotal,group.currency)}</th><th>${money(copTotal,'COP')}</th><th colspan="2"></th></tr></tfoot></table></div></article>`;
+    const hasDiscount=group.items.some(item=>item.hasDiscount);
+    const discountLocalTotal=group.items.reduce((sum,item)=>sum+(item.discountLocalPrice||0)*item.quantity,0);
+    const discountCopTotal=group.items.reduce((sum,item)=>sum+(item.discountCopPrice||0)*item.quantity,0);
+    const discountHead=hasDiscount?'<th>DESCUENTO</th><th>COP</th>':'';
+    const discountCells=item=>hasDiscount?`<td>${item.hasDiscount?money(item.discountLocalPrice*item.quantity,item.currency):'—'}</td><td>${item.hasDiscount?money(item.discountCopPrice*item.quantity,'COP'):'—'}</td>`:'';
+    const discountTotals=hasDiscount?`<th>${money(discountLocalTotal,group.currency)}</th><th>${money(discountCopTotal,'COP')}</th>`:'';
+    return `<article class="cart-group"><div class="cart-group-title"><strong>${group.currency}</strong><span>${group.paymentLabel}${hasDiscount?' · RD con descuento':''}</span></div><div class="cart-table-wrap"><table class="cart-table ${hasDiscount?'cart-table-discount':''}"><thead><tr><th>ARTÍCULO</th><th>MONEDA</th><th>COP</th>${discountHead}<th>CANT.</th><th></th></tr></thead><tbody>${group.items.map(item=>`<tr><td><span class="cart-item-name">${item.countryFlag} ${item.packageLabel}</span><small>${item.countryName}</small></td><td>${money(item.localPrice*item.quantity,item.currency)}</td><td>${money(item.copPrice*item.quantity,'COP')}</td>${discountCells(item)}<td><span class="quantity-control"><button type="button" data-cart-action="minus" data-cart-index="${item.cartIndex}" aria-label="Disminuir cantidad">−</button><b>${item.quantity}</b><button type="button" data-cart-action="plus" data-cart-index="${item.cartIndex}" aria-label="Aumentar cantidad">+</button></span></td><td><button class="cart-remove" type="button" data-cart-action="remove" data-cart-index="${item.cartIndex}">×</button></td></tr>`).join('')}</tbody><tfoot><tr><th>RECUENTO</th><th>${money(localTotal,group.currency)}</th><th>${money(copTotal,'COP')}</th>${discountTotals}<th colspan="2"></th></tr></tfoot></table></div></article>`;
   }).join('')+'<button class="clear-cart" type="button" data-cart-action="clear">Vaciar cesta</button>';
   content.querySelectorAll('[data-cart-action]').forEach(button=>button.addEventListener('click',()=>{
     const action=button.dataset.cartAction;
